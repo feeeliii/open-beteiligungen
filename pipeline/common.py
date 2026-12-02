@@ -17,7 +17,7 @@ DB = DATA / "open_beteiligungen.db"
 # Spalten je Tabelle, in der Reihenfolge des Schemas
 TABLES: dict[str, list[str]] = {
     "koerperschaft": ["id", "ags", "name", "typ", "parent_id"],
-    "quelle": ["id", "titel", "herausgeber", "url", "stand", "abgerufen", "sha256", "lizenz"],
+    "quelle": ["id", "titel", "herausgeber", "url", "stand", "abgerufen", "sha256", "lizenz", "kennzahlen_anteilig"],
     "unternehmen": ["id", "name", "rechtsform", "registergericht", "register_nr", "lei", "sitz", "website"],
     "beteiligung": ["id", "eigentuemer_koerperschaft_id", "eigentuemer_unternehmen_id", "unternehmen_id",
                     "anteil_prozent", "berichtsjahr", "quelle_id", "seite"],

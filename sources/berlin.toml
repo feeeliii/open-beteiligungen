@@ -14,6 +14,10 @@ herausgeber = "Senatsverwaltung für Finanzen Berlin"
 url = "https://www.berlin.de/sen/finanzen/service/daten/beteiligungsbericht_30092026.csv"
 stand = "2026-09-30"
 lizenz = "CC BY (Namensnennung: Senatsverwaltung für Finanzen Berlin)"
+# Die Wirtschaftsdaten sind offenbar anteilig (entsprechend dem Landesanteil), obwohl die Datensatzbeschreibung
+# "gemäß Jahresabschluss" sagt. Beleg: Flughafen Berlin Brandenburg GmbH, Landesanteil 37 %, im Datensatz
+# 766 Beschäftigte; laut FBB rund 2.000. Bei der Senatsverwaltung für Finanzen nachfragen.
+kennzahlen_anteilig = true
 format = "csv"
 extractor = "berlin_csv"
 

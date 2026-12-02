@@ -1,2 +1,2 @@
-id,titel,herausgeber,url,stand,abgerufen,sha256,lizenz
-berlin-beteiligungen-2026-09-30,"Beteiligungsdaten des Landes Berlin 2026, Stand 30.09.2026",Senatsverwaltung für Finanzen Berlin,https://www.berlin.de/sen/finanzen/service/daten/beteiligungsbericht_30092026.csv,2026-09-30,2026-12-02,d595f98d87b0d5e160e1379cf988a67471795739aa7cf922592afb510079dd92,CC BY (Namensnennung: Senatsverwaltung für Finanzen Berlin)
+id,titel,herausgeber,url,stand,abgerufen,sha256,lizenz,kennzahlen_anteilig
+berlin-beteiligungen-2026-09-30,"Beteiligungsdaten des Landes Berlin 2026, Stand 30.09.2026",Senatsverwaltung für Finanzen Berlin,https://www.berlin.de/sen/finanzen/service/daten/beteiligungsbericht_30092026.csv,2026-09-30,2026-12-02,d595f98d87b0d5e160e1379cf988a67471795739aa7cf922592afb510079dd92,CC BY (Namensnennung: Senatsverwaltung für Finanzen Berlin),1

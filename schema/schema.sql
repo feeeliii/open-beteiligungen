@@ -18,7 +18,8 @@ CREATE TABLE quelle (
     stand       TEXT,                   -- Stand laut Quelle (ISO-Datum)
     abgerufen   TEXT,                   -- Abrufdatum (ISO-Datum)
     sha256      TEXT,                   -- Prüfsumme der abgerufenen Datei
-    lizenz      TEXT
+    lizenz      TEXT,
+    kennzahlen_anteilig INTEGER         -- 1: Kennzahlen in der Quelle nur anteilig (entsprechend dem Anteil der Körperschaft)
 );
 
 CREATE TABLE unternehmen (

@@ -20,6 +20,17 @@ import { quelle, datum } from '../lib/helfer';
       ); })}
     </tbody>
   </table>
+  <h2 id="hinweise">Hinweise zu den Quellen</h2>
+  <ul>
+    {(quellen as any[]).filter((q) => q.kennzahlen_anteilig).map((q) => (
+      <li><b>{q.titel}:</b> Die Wirtschaftsdaten (Umsatz, Bilanzsumme, Beschäftigte usw.) sind offenbar nur anteilig
+        angegeben, entsprechend dem Anteil der Körperschaft am Unternehmen, obwohl die Datensatzbeschreibung von Werten
+        „gemäß Jahresabschluss“ spricht. Beispiel: Flughafen Berlin Brandenburg GmbH, Landesanteil 37 %, im Datensatz
+        766 Beschäftigte; das Unternehmen nennt rund 2.000. Bei Unternehmen, an denen die Körperschaft 100 % hält, macht das
+        keinen Unterschied. Wir rechnen die Werte nicht hoch, weil Rundungen bei kleinen Anteilen stark verzerren würden,
+        und haben beim Herausgeber nachgefragt.</li>
+    ))}
+  </ul>
   <h2>Karte</h2>
   <p>Verwaltungsgebiete 1:2 500 000 (VG2500), © GeoBasis-DE / BKG, Datenlizenz Deutschland Namensnennung 2.0.</p>
 </Basis>

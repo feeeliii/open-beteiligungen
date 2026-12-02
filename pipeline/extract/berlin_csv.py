@@ -107,6 +107,7 @@ def extract(datei: Path | None = None) -> dict[str, int]:
     tabellen["quelle"].append({
         "id": qid, "titel": q["titel"], "herausgeber": q["herausgeber"], "url": q["url"], "stand": q["stand"],
         "abgerufen": meta.get("abgerufen"), "sha256": meta.get("sha256"), "lizenz": q["lizenz"],
+        "kennzahlen_anteilig": 1 if q.get("kennzahlen_anteilig") else None,
     })
     personen: dict[str, dict] = {}
     warnungen: list[str] = []

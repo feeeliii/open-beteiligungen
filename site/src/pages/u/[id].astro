@@ -26,6 +26,7 @@ const kennzahlFelder = [
   ['eigenkapital', 'Eigenkapital', euro], ['zuschuss', 'Zuschuss / Finanzhilfen', euro],
   ['beschaeftigte', 'Beschäftigte (VZÄ)', zahl], ['verguetung_gf', 'Vergütung Geschäftsführung', euro],
 ] as const;
+const anteilig = u.kennzahlen.find((k: any) => k.anteilig != null)?.anteilig;
 const kzZeilen = kennzahlFelder.filter(([f]) => u.kennzahlen.some((k: any) => k[f] !== null && k[f] !== undefined));
 ---
 <Basis titel={u.name}>
@@ -100,6 +101,11 @@ const kzZeilen = kennzahlFelder.filter(([f]) => u.kennzahlen.some((k: any) => k[
   {kzZeilen.length > 0 && (
     <>
       <h2>Kennzahlen</h2>
+      {anteilig != null && (
+        <p class="hinweis klein"><b>Nur anteilig:</b> Die Quelle gibt die Wirtschaftsdaten offenbar nur entsprechend dem
+          Landesanteil von {zahl(anteilig)} % an, obwohl ihre Beschreibung von Werten „gemäß Jahresabschluss“ spricht.
+          Die Werte des ganzen Unternehmens sind entsprechend höher. <a href={url('ueber/#hinweise')}>Mehr dazu</a></p>
+      )}
       <table>
         <thead><tr><th></th>{u.kennzahlen.map((k: any) => <th class="zahl">{k.jahr}</th>)}</tr></thead>
         <tbody>
@@ -117,3 +123,7 @@ const kzZeilen = kennzahlFelder.filter(([f]) => u.kennzahlen.some((k: any) => k[
     {u.quellen.map((q: string) => { const x = quelle(q); return <li>{x.link ? <a href={x.link}>{x.titel}</a> : x.titel}{x.lizenz && <span class="leise"> · {x.lizenz}</span>}</li>; })}
   </ul>
 </Basis>
+
+<style>
+  .hinweis { background: #fdf3e1; border-left: 3px solid #b26b00; padding: 0.6rem 0.8rem; border-radius: 0; max-width: 46rem; }
+</style>

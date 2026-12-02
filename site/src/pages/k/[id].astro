@@ -17,7 +17,7 @@ const liste = (unternehmen as any[])
     const sitze = letztes ? u.gremien[letztes].filter((s: any) => s.aktiv) : [];
     const kz = u.kennzahlen.at(-1);
     const direkt = u.eigentuemer.find((e: any) => e.typ === 'koerperschaft' && e.id === k.id);
-    return { ...u, sitze: sitze.length, jahr: letztes, umsatz: kz?.umsatz, direkt: direkt?.anteil };
+    return { ...u, sitze: sitze.length, jahr: letztes, umsatz: kz?.umsatz, anteilig: kz?.anteilig != null, direkt: direkt?.anteil };
   })
   .sort((a, b) => (b.umsatz ?? -1) - (a.umsatz ?? -1));
 ---
@@ -29,6 +29,10 @@ const liste = (unternehmen as any[])
     <div class="kachel"><b>{liste.filter((u) => u.direkt).length}</b>direkt gehalten</div>
     <div class="kachel"><b>{zahl(k.personen)}</b>Personen in Gremien</div>
   </div>
+  <p class="ansichten">
+    <a class="knopf" href={url(`k/${k.id}/fragen/`)}>Fragen an die Daten: Posten, Mandate, Verflechtungen</a>
+    <a class="knopf" href={url(`k/${k.id}/konzern/`)}>Konzernstruktur: Wem gehört was?</a>
+  </p>
   <p class="leise klein">Quellen: {k.quellen.map((q: string, i: number) => (
     <span>{i > 0 && ' · '}<a href={quelle(q).link}>{quelle(q).titel}</a></span>
   ))}</p>
@@ -43,12 +47,22 @@ const liste = (unternehmen as any[])
           <td><a href={url(`u/${u.id}/`)}>{u.name}</a>{u.rechtsform && <span class="leise klein"> · {u.rechtsform}</span>}</td>
           <td class="zahl">{u.direkt ? `${zahl(u.direkt)} %` : <span class="leise">mittelbar</span>}</td>
           <td class="zahl">{u.sitze || '–'}{u.jahr && <span class="leise klein"> ({u.jahr})</span>}</td>
-          <td class="zahl">{euro(u.umsatz)}</td>
+          <td class="zahl">{euro(u.umsatz)}{u.anteilig && <span title="nur anteilig, siehe Fußnote">*</span>}</td>
         </tr>
       ))}
     </tbody>
   </table>
+  {liste.some((u) => u.anteilig) && (
+    <p class="leise klein">* Umsatz laut Quelle nur anteilig, entsprechend dem Anteil von {k.name}.
+      <a href={url('ueber/#hinweise')}>Mehr dazu</a></p>
+  )}
 </Basis>
+
+<style>
+  .ansichten { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+  .knopf { display: inline-block; padding: 0.55rem 1rem; border-radius: 8px; background: var(--akzent-hell);
+    text-decoration: none; font-weight: 600; }
+</style>
 
 <script>
   const feld = document.getElementById('suche') as HTMLInputElement;
