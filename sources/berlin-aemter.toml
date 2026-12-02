@@ -1,0 +1,23 @@
+# Senat und Staatssekretär:innen des Landes Berlin (Senat Wegner), Schwerpunkt Stand 30.09.2026
+# (Stichtag der Berliner Beteiligungsdaten). Von Hand gepflegt in sources/manuell/berlin-aemter.csv,
+# je Zeile mit Beleg-URL. Leeres "von"/"bis" = nicht geprüft (unbegrenzt); siehe Spalte "hinweis".
+# Offen: Staatssekretärin für Sport (Organigramm nennt nur "Fr. Becker"), weitere StS in WGP und ASGIVA;
+# Gegenprüfung möglich mit der Gremienliste der Senatsverwaltung für Finanzen an den Hauptausschuss
+# (https://www.parlament-berlin.de/adosservice/19/Haupt/vorgang/h19-2460-v.pdf).
+
+[koerperschaft]
+id = "berlin"
+ags = "11000000"
+name = "Land Berlin"
+typ = "Stadtstaat"
+
+[quelle]
+id = "berlin-aemter-manuell"
+titel = "Senat und Staatssekretär:innen Berlin (von Hand gepflegt, Belege je Zeile)"
+herausgeber = "open-beteiligungen"
+url = "sources/manuell/berlin-aemter.csv"
+stand = "2026-12-02"
+lizenz = "CC BY 4.0"
+format = "csv"
+extractor = "manuell_aemter"
+datei = "sources/manuell/berlin-aemter.csv"
