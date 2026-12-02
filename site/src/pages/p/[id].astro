@@ -1,0 +1,49 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Beleg from '../../components/Beleg.astro';
+import { url, zeitraum } from '../../lib/helfer';
+import personen from '../../data/personen.json';
+import koerperschaften from '../../data/koerperschaften.json';
+
+export function getStaticPaths() {
+  return (personen as any[]).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: any };
+const kNamen = Object.fromEntries((koerperschaften as any[]).map((k) => [k.id, k.name]));
+const jahre = [...new Set(p.sitze.map((s: any) => s.jahr))].sort().reverse() as number[];
+const unternehmenAktuell = new Set(p.sitze.filter((s: any) => s.jahr === jahre[0] && s.aktiv).map((s: any) => s.unternehmen));
+---
+<Basis titel={p.name}>
+  <p class="leise klein"><a href={url()}>Karte</a> › Person</p>
+  <h1>{p.titel ? `${p.titel} ` : ''}{p.name}</h1>
+  <p class="leise">{unternehmenAktuell.size} Unternehmen im Berichtsjahr {jahre[0]}</p>
+
+  {p.mandate.length > 0 && (
+    <>
+      <h2>Mandate und Ämter</h2>
+      <ul>
+        {p.mandate.map((m: any) => (
+          <li>{m.funktion}{m.fraktion && ` (${m.fraktion})`}, {kNamen[m.koerperschaft_id] ?? m.koerperschaft_id}
+            <span class="leise klein"> {zeitraum(m.von, m.bis)}</span> <Beleg id={m.quelle_id} /></li>
+        ))}
+      </ul>
+      <p class="leise klein">Zuordnung über den Namen innerhalb derselben Körperschaft. Gleichnamige Personen sind möglich.</p>
+    </>
+  )}
+
+  {jahre.map((j) => (
+    <>
+      <h2>Gremiensitze {j}</h2>
+      <table><tbody>
+        {p.sitze.filter((s: any) => s.jahr === j).map((s: any) => (
+          <tr>
+            <td><a href={url(`u/${s.unternehmen}/`)}>{s.name}</a>{!s.aktiv && <span class="marker aus">ausgeschieden</span>}</td>
+            <td>{s.gremium}</td><td>{s.rolle}</td>
+            <td class="leise klein">{zeitraum(s.von, s.bis)}</td>
+            <td><Beleg id={s.quelle} seite={s.seite} /></td>
+          </tr>
+        ))}
+      </tbody></table>
+    </>
+  ))}
+</Basis>

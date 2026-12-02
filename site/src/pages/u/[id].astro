@@ -1,0 +1,115 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Beleg from '../../components/Beleg.astro';
+import { url, euro, zahl, zeitraum, quelle } from '../../lib/helfer';
+import unternehmen from '../../data/unternehmen.json';
+import koerperschaften from '../../data/koerperschaften.json';
+
+export function getStaticPaths() {
+  return (unternehmen as any[]).map((u) => ({ params: { id: u.id }, props: { u } }));
+}
+const { u } = Astro.props as { u: any };
+const kNamen = Object.fromEntries((koerperschaften as any[]).map((k) => [k.id, k.name]));
+const jahre = Object.keys(u.gremien).sort().reverse();
+const [aktuell, ...frueher] = jahre;
+
+function nachGremium(sitze: any[]) {
+  const reihenfolge = (r: string) => ({ Vorsitz: 0, 'Stellv. Vorsitz': 1 }[r] ?? 2);
+  const gruppen: Record<string, any[]> = {};
+  for (const s of sitze) (gruppen[s.gremium] ??= []).push(s);
+  for (const g of Object.values(gruppen)) g.sort((a, b) => reihenfolge(a.rolle) - reihenfolge(b.rolle) || a.name.localeCompare(b.name));
+  return Object.entries(gruppen).sort(([a], [b]) => (a === 'Geschäftsführung' ? -1 : b === 'Geschäftsführung' ? 1 : a.localeCompare(b)));
+}
+
+const kennzahlFelder = [
+  ['umsatz', 'Umsatz / Erlöse', euro], ['jahresergebnis', 'Jahresergebnis', euro], ['bilanzsumme', 'Bilanzsumme', euro],
+  ['eigenkapital', 'Eigenkapital', euro], ['zuschuss', 'Zuschuss / Finanzhilfen', euro],
+  ['beschaeftigte', 'Beschäftigte (VZÄ)', zahl], ['verguetung_gf', 'Vergütung Geschäftsführung', euro],
+] as const;
+const kzZeilen = kennzahlFelder.filter(([f]) => u.kennzahlen.some((k: any) => k[f] !== null && k[f] !== undefined));
+---
+<Basis titel={u.name}>
+  <p class="leise klein"><a href={url()}>Karte</a>
+    {u.koerperschaften.map((k: string) => <span> › <a href={url(`k/${k}/`)}>{kNamen[k] ?? k}</a></span>)}</p>
+  <h1>{u.name}</h1>
+  <p class="leise">{[u.rechtsform, u.sitz].filter(Boolean).join(' · ')}{u.website && <span> · <a href={u.website}>Website</a></span>}</p>
+
+  {u.eigentuemer.length > 0 && (
+    <>
+      <h2>Gesellschafter</h2>
+      <ul>
+        {u.eigentuemer.map((e: any) => (
+          <li>
+            {e.typ === 'koerperschaft' ? <a href={url(`k/${e.id}/`)}>{e.name}</a> : <a href={url(`u/${e.id}/`)}>{e.name}</a>}
+            {e.anteil !== null && ` ${zahl(e.anteil)} %`} <span class="leise klein">({e.jahr})</span> <Beleg id={e.quelle} seite={e.seite} />
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {u.toechter.length > 0 && (
+    <>
+      <h2>Beteiligungen ({u.toechter.length})</h2>
+      <ul>
+        {u.toechter.map((t: any) => (
+          <li><a href={url(`u/${t.id}/`)}>{t.name}</a>{t.anteil !== null && ` ${zahl(t.anteil)} %`}</li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {aktuell && (
+    <>
+      <h2>Geschäftsführung und Gremien {aktuell}</h2>
+      {nachGremium(u.gremien[aktuell]).map(([gremium, sitze]) => (
+        <>
+          <h3>{gremium}</h3>
+          <table>
+            <tbody>
+              {sitze.map((s: any) => (
+                <tr>
+                  <td><a href={url(`p/${s.person}/`)}>{s.name}</a>
+                    {!s.aktiv && <span class="marker aus">ausgeschieden</span>}</td>
+                  <td>{s.rolle}</td>
+                  <td class="leise klein">{zeitraum(s.von, s.bis)}</td>
+                  <td><Beleg id={s.quelle} seite={s.seite} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      ))}
+      {frueher.map((j) => (
+        <details>
+          <summary>Besetzung {j} ({u.gremien[j].length} Einträge)</summary>
+          <table><tbody>
+            {u.gremien[j].map((s: any) => (
+              <tr><td><a href={url(`p/${s.person}/`)}>{s.name}</a></td><td>{s.gremium}</td><td>{s.rolle}</td>
+                <td class="leise klein">{zeitraum(s.von, s.bis)}</td></tr>
+            ))}
+          </tbody></table>
+        </details>
+      ))}
+    </>
+  )}
+
+  {kzZeilen.length > 0 && (
+    <>
+      <h2>Kennzahlen</h2>
+      <table>
+        <thead><tr><th></th>{u.kennzahlen.map((k: any) => <th class="zahl">{k.jahr}</th>)}</tr></thead>
+        <tbody>
+          {kzZeilen.map(([f, label, fmt]) => (
+            <tr><td>{label}</td>{u.kennzahlen.map((k: any) => <td class="zahl">{fmt(k[f])}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  <h2>Quellen</h2>
+  <ul class="klein">
+    {u.quellen.map((q: string) => { const x = quelle(q); return <li>{x.link ? <a href={x.link}>{x.titel}</a> : x.titel}{x.lizenz && <span class="leise"> · {x.lizenz}</span>}</li>; })}
+  </ul>
+</Basis>

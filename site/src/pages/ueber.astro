@@ -1,0 +1,25 @@
+---
+import Basis from '../layouts/Basis.astro';
+import quellen from '../data/quellen.json';
+import { quelle, datum } from '../lib/helfer';
+---
+<Basis titel="Über das Projekt">
+  <h1>Über das Projekt</h1>
+  <p>open-beteiligungen führt öffentlich zugängliche Angaben über Unternehmen der öffentlichen Hand zusammen:
+    wem sie gehören, wer sie führt und wer sie kontrolliert. Grundlage sind Beteiligungsberichte, Amtsblätter
+    und offene Datensätze. Jede Angabe verweist auf ihre Quelle, meist mit Seitenzahl.</p>
+  <p>Der Abgleich von Gremienmitgliedern mit Mandaten und Ämtern erfolgt über den Namen innerhalb derselben
+    Körperschaft. Gleichnamige Personen sind möglich; Hinweise auf Fehler sind willkommen.</p>
+  <h2>Quellen</h2>
+  <table>
+    <thead><tr><th>Quelle</th><th>Stand</th><th>Lizenz</th></tr></thead>
+    <tbody>
+      {(quellen as any[]).map((q) => { const x = quelle(q.id); return (
+        <tr><td>{x.link ? <a href={x.link}>{q.titel}</a> : q.titel}<br /><span class="leise klein">{q.herausgeber}</span></td>
+          <td>{datum(q.stand)}</td><td class="klein">{q.lizenz || 'ungeklärt'}</td></tr>
+      ); })}
+    </tbody>
+  </table>
+  <h2>Karte</h2>
+  <p>Verwaltungsgebiete 1:2 500 000 (VG2500), © GeoBasis-DE / BKG, Datenlizenz Deutschland Namensnennung 2.0.</p>
+</Basis>

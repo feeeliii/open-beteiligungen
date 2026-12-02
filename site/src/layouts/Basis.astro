@@ -1,0 +1,64 @@
+---
+import { url } from '../lib/helfer';
+interface Props { titel: string; beschreibung?: string }
+const { titel, beschreibung = 'Wem gehören die öffentlichen Unternehmen, und wer sitzt in ihren Gremien?' } = Astro.props;
+const jahr = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel === 'open-beteiligungen' ? titel : `${titel} · open-beteiligungen`}</title>
+    <meta name="description" content={beschreibung} />
+  </head>
+  <body>
+    <header>
+      <a class="marke" href={url()}>open-beteiligungen</a>
+      <nav><a href={url()}>Karte</a><a href={url('ueber/')}>Über das Projekt</a></nav>
+    </header>
+    <main><slot /></main>
+    <footer>
+      <p>Daten: <a href={url('ueber/')}>Quellen und Lizenzen</a> · Code: MIT · Datensammlung: CC BY 4.0</p>
+      <p>Karte: © <a href="https://www.bkg.bund.de">GeoBasis-DE / BKG</a> ({jahr})
+        <a href="https://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a></p>
+      <p>Prototyp. Angaben ohne Gewähr; jede Zeile verweist auf ihre Quelle.</p>
+    </footer>
+    <style is:global>
+      :root {
+        --text: #1d1d1f; --leise: #6b6b70; --linie: #e3e3e8; --flaeche: #f5f5f7;
+        --akzent: #0b5fff; --akzent-hell: #dbe7ff; --warn: #a15c00;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; line-height: 1.5; background: #fff; }
+      header { display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+        padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--linie); }
+      header nav a { margin-left: 1.2rem; }
+      .marke { font-weight: 700; color: var(--text); text-decoration: none; }
+      main { max-width: 68rem; margin: 0 auto; padding: 1.5rem; }
+      footer { max-width: 68rem; margin: 3rem auto 0; padding: 1rem 1.5rem 2rem; color: var(--leise);
+        font-size: 0.85rem; border-top: 1px solid var(--linie); }
+      footer p { margin: 0.2rem 0; }
+      a { color: var(--akzent); }
+      h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.5rem 0 0.3rem; }
+      h2 { font-size: 1.2rem; margin: 2rem 0 0.6rem; }
+      .leise { color: var(--leise); }
+      .klein { font-size: 0.85rem; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+      th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--linie); vertical-align: top; }
+      th { font-weight: 600; color: var(--leise); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+      td.zahl, th.zahl { text-align: right; font-variant-numeric: tabular-nums; }
+      .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+      .kachel { background: var(--flaeche); border-radius: 10px; padding: 0.8rem 1rem; }
+      .kachel b { display: block; font-size: 1.5rem; }
+      .marker { display: inline-block; font-size: 0.75rem; padding: 0.05rem 0.45rem; border-radius: 999px;
+        background: var(--akzent-hell); color: var(--akzent); margin-left: 0.3rem; white-space: nowrap; }
+      .marker.aus { background: #f3ead9; color: var(--warn); }
+      .beleg { font-size: 0.75rem; color: var(--leise); }
+      input[type=search] { width: 100%; padding: 0.6rem 0.8rem; font-size: 1rem; border: 1px solid var(--linie);
+        border-radius: 8px; margin: 0.5rem 0 1rem; }
+      details summary { cursor: pointer; color: var(--akzent); margin: 0.6rem 0; }
+    </style>
+  </body>
+</html>

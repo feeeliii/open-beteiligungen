@@ -1,0 +1,72 @@
+---
+import { url } from '../lib/helfer';
+interface Props { gebiete: { ags5: string; name: string; href: string; text: string }[] }
+const { gebiete } = Astro.props;
+---
+<figure class="karte">
+  <div id="karte" data-geo={url('data/kreise.geojson')} data-gebiete={JSON.stringify(gebiete)}>
+    <p class="leise">Karte wird geladen …</p>
+  </div>
+  <figcaption class="leise klein">Hervorgehoben: bereits erfasste Körperschaften. Klick öffnet die Übersicht.</figcaption>
+</figure>
+
+<script>
+  import { geoMercator, geoPath } from 'd3-geo';
+
+  const box = document.getElementById('karte')!;
+  const gebiete: { ags5: string; name: string; href: string; text: string }[] = JSON.parse(box.dataset.gebiete!);
+  const nachAgs = new Map(gebiete.map((g) => [g.ags5, g]));
+  const ns = 'http://www.w3.org/2000/svg';
+
+  fetch(box.dataset.geo!)
+    .then((r) => r.json())
+    .then((geo) => {
+      const breite = 600, hoehe = 800;
+      const projektion = geoMercator().fitSize([breite, hoehe], geo);
+      const pfad = geoPath(projektion);
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${breite} ${hoehe}`);
+      svg.setAttribute('role', 'img');
+      svg.setAttribute('aria-label', 'Karte der Kreise in Deutschland');
+      const labels: SVGElement[] = [];
+      for (const f of geo.features) {
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', pfad(f) ?? '');
+        const g = nachAgs.get(f.properties.ags);
+        const titel = document.createElementNS(ns, 'title');
+        titel.textContent = g ? `${g.name}: ${g.text}` : f.properties.name;
+        p.appendChild(titel);
+        if (g) {
+          p.classList.add('erfasst');
+          p.addEventListener('click', () => (location.href = g.href));
+          const [x, y] = pfad.centroid(f);
+          const t = document.createElementNS(ns, 'text');
+          t.setAttribute('x', String(x + 9));
+          t.setAttribute('y', String(y + 4));
+          t.textContent = g.name;
+          labels.push(t);
+          const punkt = document.createElementNS(ns, 'circle');
+          punkt.setAttribute('cx', String(x));
+          punkt.setAttribute('cy', String(y));
+          punkt.setAttribute('r', '5');
+          labels.push(punkt);
+        }
+        svg.appendChild(p);
+      }
+      labels.forEach((l) => svg.appendChild(l));   // Beschriftungen über allen Flächen
+      box.replaceChildren(svg);
+    })
+    .catch(() => (box.innerHTML = '<p class="leise">Karte konnte nicht geladen werden.</p>'));
+</script>
+
+<style>
+  .karte { margin: 0; }
+  #karte { max-width: 30rem; }
+  #karte :global(svg) { width: 100%; height: auto; display: block; }
+  #karte :global(path) { fill: #ececf0; stroke: #fff; stroke-width: 0.6; }
+  #karte :global(path.erfasst) { fill: var(--akzent); cursor: pointer; }
+  #karte :global(path.erfasst:hover) { fill: #003fbf; }
+  #karte :global(circle) { fill: var(--akzent); stroke: #fff; stroke-width: 2; pointer-events: none; }
+  #karte :global(text) { font-size: 15px; font-weight: 600; fill: var(--text); paint-order: stroke;
+    stroke: #fff; stroke-width: 4px; pointer-events: none; }
+</style>

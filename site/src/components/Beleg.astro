@@ -1,0 +1,7 @@
+---
+import { quelle } from '../lib/helfer';
+interface Props { id: string; seite?: string | null }
+const { id, seite } = Astro.props;
+const q = quelle(id);
+---
+<span class="beleg">{q.link ? <a href={q.link} title={q.titel}>Quelle</a> : 'Quelle'}{seite ? `, S. ${seite}` : ''}</span>

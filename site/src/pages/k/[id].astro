@@ -1,0 +1,60 @@
+---
+import Basis from '../../layouts/Basis.astro';
+import Beleg from '../../components/Beleg.astro';
+import { url, euro, zahl, quelle } from '../../lib/helfer';
+import koerperschaften from '../../data/koerperschaften.json';
+import unternehmen from '../../data/unternehmen.json';
+
+export function getStaticPaths() {
+  return (koerperschaften as any[]).filter((k) => k.unternehmen > 0).map((k) => ({ params: { id: k.id }, props: { k } }));
+}
+const { k } = Astro.props as { k: any };
+const liste = (unternehmen as any[])
+  .filter((u) => u.koerperschaften.includes(k.id))
+  .map((u) => {
+    const jahre = Object.keys(u.gremien).sort();
+    const letztes = jahre.at(-1);
+    const sitze = letztes ? u.gremien[letztes].filter((s: any) => s.aktiv) : [];
+    const kz = u.kennzahlen.at(-1);
+    const direkt = u.eigentuemer.find((e: any) => e.typ === 'koerperschaft' && e.id === k.id);
+    return { ...u, sitze: sitze.length, jahr: letztes, umsatz: kz?.umsatz, direkt: direkt?.anteil };
+  })
+  .sort((a, b) => (b.umsatz ?? -1) - (a.umsatz ?? -1));
+---
+<Basis titel={k.name}>
+  <p class="leise klein"><a href={url()}>Karte</a> › {k.name}</p>
+  <h1>{k.name}</h1>
+  <div class="kacheln">
+    <div class="kachel"><b>{liste.length}</b>Unternehmen</div>
+    <div class="kachel"><b>{liste.filter((u) => u.direkt).length}</b>direkt gehalten</div>
+    <div class="kachel"><b>{zahl(k.personen)}</b>Personen in Gremien</div>
+  </div>
+  <p class="leise klein">Quellen: {k.quellen.map((q: string, i: number) => (
+    <span>{i > 0 && ' · '}<a href={quelle(q).link}>{quelle(q).titel}</a></span>
+  ))}</p>
+
+  <h2>Unternehmen</h2>
+  <input type="search" id="suche" placeholder="Unternehmen suchen …" aria-label="Unternehmen suchen" />
+  <table id="tabelle">
+    <thead><tr><th>Unternehmen</th><th class="zahl">Anteil direkt</th><th class="zahl">Gremium</th><th class="zahl">Umsatz</th></tr></thead>
+    <tbody>
+      {liste.map((u) => (
+        <tr data-name={u.name.toLowerCase()}>
+          <td><a href={url(`u/${u.id}/`)}>{u.name}</a>{u.rechtsform && <span class="leise klein"> · {u.rechtsform}</span>}</td>
+          <td class="zahl">{u.direkt ? `${zahl(u.direkt)} %` : <span class="leise">mittelbar</span>}</td>
+          <td class="zahl">{u.sitze || '–'}{u.jahr && <span class="leise klein"> ({u.jahr})</span>}</td>
+          <td class="zahl">{euro(u.umsatz)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Basis>
+
+<script>
+  const feld = document.getElementById('suche') as HTMLInputElement;
+  const zeilen = document.querySelectorAll<HTMLTableRowElement>('#tabelle tbody tr');
+  feld.addEventListener('input', () => {
+    const q = feld.value.trim().toLowerCase();
+    zeilen.forEach((z) => (z.hidden = !!q && !z.dataset.name!.includes(q)));
+  });
+</script>

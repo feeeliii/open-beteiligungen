@@ -1,0 +1,47 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Karte from '../components/Karte.astro';
+import { url, zahl } from '../lib/helfer';
+import koerperschaften from '../data/koerperschaften.json';
+
+const erfasst = (koerperschaften as any[]).filter((k) => k.unternehmen > 0);
+const gebiete = erfasst.map((k) => ({
+  ags5: String(k.ags).slice(0, 5),
+  name: k.name.replace('Landeshauptstadt ', '').replace('Land ', ''),
+  href: url(`k/${k.id}/`),
+  text: `${k.unternehmen} Unternehmen, ${k.personen} Personen in Gremien`,
+}));
+const summe = (f: string) => erfasst.reduce((s, k) => s + (k[f] ?? 0), 0);
+---
+<Basis titel="open-beteiligungen">
+  <section class="einstieg">
+    <div>
+      <h1>Wem gehören die öffentlichen Unternehmen, und wer kontrolliert sie?</h1>
+      <p class="leise">Städte und Länder halten Hunderte Unternehmen: Stadtwerke, Wohnungsgesellschaften,
+        Kliniken, Flughäfen. Wer in ihren Aufsichtsräten sitzt, steht in Beteiligungsberichten,
+        verstreut über PDFs und Tabellen. Hier ist es zusammengeführt, mit Quelle für jede Angabe.</p>
+      <div class="kacheln">
+        <div class="kachel"><b>{erfasst.length}</b>Körperschaften</div>
+        <div class="kachel"><b>{zahl(summe('unternehmen'))}</b>Unternehmen</div>
+        <div class="kachel"><b>{zahl(summe('personen'))}</b>Personen in Gremien</div>
+      </div>
+      <h2>Erfasst</h2>
+      <ul class="liste">
+        {erfasst.map((k) => (
+          <li>
+            <a href={url(`k/${k.id}/`)}><b>{k.name}</b></a><br />
+            <span class="leise klein">{k.unternehmen} Unternehmen · {k.personen} Personen · Berichtsjahre {k.jahre.join(', ')}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <Karte gebiete={gebiete} />
+  </section>
+</Basis>
+
+<style>
+  .einstieg { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 50rem) { .einstieg { grid-template-columns: 1fr; } }
+  .liste { list-style: none; padding: 0; }
+  .liste li { padding: 0.6rem 0; border-bottom: 1px solid var(--linie); }
+</style>
