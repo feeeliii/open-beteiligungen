@@ -1,0 +1,22 @@
+# Landeshauptstadt München: Finanzdaten- und Beteiligungsbericht
+# Übersicht: https://stadt.muenchen.de/infos/finanzdaten-beteiligungsbericht.html
+
+[koerperschaft]
+id = "muenchen"
+ags = "09162000"
+name = "Landeshauptstadt München"
+typ = "Stadt"
+
+[quelle]
+id = "muenchen-fdb-2025"
+titel = "Finanzdaten- und Beteiligungsbericht 2025 der Landeshauptstadt München"
+herausgeber = "Landeshauptstadt München, Stadtkämmerei"
+url = "https://stadt.muenchen.de/dam/jcr:4e43688b-63f1-48db-99ba-d6076048d38f/20260325_FDB_2025_Internet_final.pdf"
+stand = "2025-06-30"  # "Stand der Firmendaten" in den Datenblättern
+lizenz = ""         # TODO: keine Lizenzangabe gefunden; amtliche Veröffentlichung, beim Herausgeber klären
+format = "pdf"
+extractor = "muenchen_pdf"
+
+# Gremien gelten zum Berichtsstand, Wirtschaftsdaten meist für das Vorjahr (Ist-Zahlen)
+berichtsjahr_organe = 2025
+jahr_wirtschaftsdaten = 2024

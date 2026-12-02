@@ -93,5 +93,5 @@ class Register:
             w = csv.DictWriter(f, fieldnames=self.cols)
             w.writeheader()
             w.writerows({c: r.get(c, "") for c in self.cols} for r in rows)
-        if self.neu:
+        if self.neu and self.path.parent == IDS:
             print(f"{len(self.neu)} neue {self.art}-IDs vergeben (bitte im Diff von {self.path.name} prüfen)")
