@@ -94,3 +94,12 @@ CREATE INDEX idx_beteiligung_unternehmen ON beteiligung(unternehmen_id);
 CREATE INDEX idx_gremiensitz_person ON gremiensitz(person_id);
 CREATE INDEX idx_gremiensitz_unternehmen ON gremiensitz(unternehmen_id);
 CREATE INDEX idx_kennzahl_unternehmen ON kennzahl(unternehmen_id);
+
+-- Sitze, die zum Stand ihres Berichts bestehen. Berichte nennen auch Personen, die im Berichtszeitraum
+-- ausgeschieden sind ("bis 23.07.2024") oder später dazukommen; die zählen hier nicht.
+CREATE VIEW gremiensitz_aktuell AS
+SELECT g.*
+FROM gremiensitz g
+JOIN quelle q ON q.id = g.quelle_id
+WHERE (g.bis IS NULL OR q.stand IS NULL OR g.bis >= q.stand)
+  AND (g.von IS NULL OR q.stand IS NULL OR g.von <= q.stand);
