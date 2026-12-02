@@ -1,0 +1,21 @@
+# Originaldateien: nur URL und Prüfsumme gehören ins Repository (Tabelle quelle)
+data/raw/
+
+# Die Datenbank wird aus den CSV-Dateien gebaut
+data/*.db
+data/*.db-journal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editoren und Systeme
+.DS_Store
+.idea/
+.vscode/
+
+# Lokale Werkzeug-Einstellungen
+.claude/
+CLAUDE.local.md

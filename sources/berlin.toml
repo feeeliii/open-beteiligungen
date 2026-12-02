@@ -1,0 +1,23 @@
+# Land Berlin: Beteiligungsdaten der Senatsverwaltung für Finanzen
+# Datensatz: https://daten.berlin.de/ckanid/e8fa1d67-0bc9-4991-80f8-864a89d0b7a9
+
+[koerperschaft]
+id = "berlin"
+ags = "11000000"
+name = "Land Berlin"
+typ = "Stadtstaat"
+
+[quelle]
+id = "berlin-beteiligungen-2026-09-30"
+titel = "Beteiligungsdaten des Landes Berlin 2026, Stand 30.09.2026"
+herausgeber = "Senatsverwaltung für Finanzen Berlin"
+url = "https://www.berlin.de/sen/finanzen/service/daten/beteiligungsbericht_30092026.csv"
+stand = "2026-09-30"
+lizenz = "CC BY (Namensnennung: Senatsverwaltung für Finanzen Berlin)"
+format = "csv"
+extractor = "berlin_csv"
+
+# Organdaten (Geschäftsführung, Kontrollgremium) gelten zum Stand,
+# Wirtschaftsdaten stammen aus dem letzten Jahresabschluss.
+berichtsjahr_organe = 2026
+jahr_wirtschaftsdaten = 2025

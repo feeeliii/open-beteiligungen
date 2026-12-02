@@ -1,0 +1,3 @@
+# Die Pipeline braucht nur die Python-Standardbibliothek (ab 3.11).
+# Optional, zum Ansehen der Datenbank im Browser:
+datasette
