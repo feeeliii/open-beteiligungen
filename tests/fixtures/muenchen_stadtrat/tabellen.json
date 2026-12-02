@@ -1,0 +1,838 @@
+[
+ [
+  {
+   "spalte": 0,
+   "top": 100,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Irgendwer Ignaz, Testperson",
+     "1.000",
+     "1"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 1,
+   "top": 90,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "1",
+     "Christlich-Soziale Union in Bayern e.V."
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 300,
+   "rows": [
+    [
+     "Zahlder Stimmberechtigten",
+     "1.094.823"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 400,
+   "rows": [
+    [
+     "Ordn.-",
+     "NamedesWahlvorschlagsträgers",
+     "Gesamtzahl",
+     "Anzahl"
+    ],
+    [
+     "zahl",
+     "(Kennwort)",
+     "dergültigen",
+     "der"
+    ],
+    [
+     "Nr.",
+     null,
+     "Stimmen",
+     "Sitze"
+    ],
+    [
+     "1",
+     "Christlich-SozialeUnioninBayerne.V.",
+     "10.704.696",
+     "19"
+    ],
+    [
+     "2",
+     "FREIEWÄHLERBayern/FWFREIEWÄHLERMünchen",
+     "1.094.411",
+     "2"
+    ],
+    [
+     "3",
+     "AlternativefürDeutschland",
+     "2.545.402",
+     "5"
+    ],
+    [
+     "4",
+     "BÜNDNIS90/DIEGRÜNEN",
+     "11.401.001",
+     "21"
+    ],
+    [
+     "5",
+     "SozialdemokratischeParteiDeutschlands",
+     "8.242.273",
+     "15"
+    ],
+    [
+     "13",
+     "Bayernpartei",
+     "160.382",
+     "0"
+    ],
+    [
+     "14",
+     "BündnisKultur",
+     "375.929",
+     "1"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 200,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Baumgärtner Clemens, LL.M.Eur., Berufsmäßiger Stadtrat\na.D., BA-Mitglied, 1976",
+     "198.653",
+     "1"
+    ],
+    [
+     "2",
+     "Pretzl Manuel, Dipl.-Kaufmann, Museumsdirektor, ea.\nStadtrat, 1975",
+     "168.575",
+     "2"
+    ],
+    [
+     "3",
+     "Dr. Menges Evelyne, Geschäftsführerin Tierrettung, ea.\nStadträtin",
+     "162.164",
+     "3"
+    ],
+    [
+     "12",
+     "Schmid Thomas, Drucktechniker, ea. Stadtrat",
+     "149.296",
+     "5"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 700,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "20",
+     "Kaum Winfried, selbst. Rechtsanwalt, ea. Stadtrat, BA-\nMitglied, 1964",
+     "144.456",
+     "14"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 60,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "21",
+     "Obersojer Bettina, Landwirtin, BA-Mitglied",
+     "144.425",
+     "31"
+    ],
+    [
+     "N6r0.",
+     "KFuamhnil iKenanral-mJoe,s Veof,r nDaimple. -Informatiker",
+     "gü1lt2ig2e.6 01",
+     "Bewerber 58"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 500,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Dr. Piazolo Michael, Hochschulprofessor, MdL",
+     "27.528",
+     "10"
+    ],
+    [
+     "2",
+     "Staufenbiel Andreas, Geschäftsführer, BA-Mitglied, 1987",
+     "23.856",
+     "1"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 300,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "2",
+     "FREIE WÄHLER Bayern / FW FREIE WÄHLER München"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 700,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "3",
+     "Bender-Schwering Loraine, Förderschullehrerin, BA-\nMitglied",
+     "22.461",
+     "2"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 60,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "51",
+     "Brenner Heinz, Augenoptiker",
+     "12.187",
+     "77"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 600,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "3",
+     "Alternative für Deutschland"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 60,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Stanke Daniel, Dipl.-Ingenieur Univ., Dipl.-\nWirtschaftsingenieur, Angestellter, ea. Stadtrat",
+     "103.814",
+     "1"
+    ],
+    [
+     "2",
+     "Dr. Ditges Peter, Rechtsanwalt, ea. Richter",
+     "100.616",
+     "5"
+    ],
+    [
+     "3",
+     "Machyan Jitka, Altenpflegerin, BA-Mitglied",
+     "100.375",
+     "3"
+    ],
+    [
+     "4",
+     "Schäfer Jörg, Industriekaufmann, BA-Mitglied, 1963",
+     "100.256",
+     "2"
+    ],
+    [
+     "5",
+     "Christoph Christian, IT-Systemelektroniker, 1974",
+     "98.947",
+     "4"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 300,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "6",
+     "Albracht Manuela, Steuerberaterin",
+     "98.743",
+     "6"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 50,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "38",
+     "Hager Gerhard, Dipl.-Ingenieur, Marketingleiter, 1956",
+     "31.174",
+     "30"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 50,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "16",
+     "Langmeier Sofie, Altenpflegerin, ea. Stadträtin",
+     "157.599",
+     "25"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 300,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "22",
+     "Krause Dominik, Bürgermeister",
+     "236.102",
+     "2"
+    ],
+    [
+     "24",
+     "Lüttig Mo, Pädagog*in, ea. Stadträt*in, 1973",
+     "150.410",
+     "20"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 400,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "4",
+     "BÜNDNIS 90/DIE GRÜNEN"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 600,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Fuchs Mona, Klimaschutzkoordinatorin, ea. Stadträtin",
+     "205.746",
+     "1"
+    ],
+    [
+     "6",
+     "Gökmenoğlu Nimet, Antidiskriminierungsberaterin, ea.\nStadträtin",
+     "176.145",
+     "9"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 100,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Dietl Verena, Bürgermeisterin, ea. Stadträtin",
+     "200.000",
+     "1"
+    ],
+    [
+     "2",
+     "Burger Simone, Gewerkschaftssekretärin, ea. Stadträtin",
+     "150.000",
+     "2"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 50,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "25",
+     "Ostermeier Frederik, Wirtschaftsingenieur, 1990",
+     "146.872",
+     "24"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 106.7,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Schäfer Kathrin, Referentin f. Presse- u. Öffentlichkeitsarbeit",
+     "16.883",
+     "1"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 153.0,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "2",
+     "Pfau Christiane, PR-Beraterin, 1967",
+     "13.239",
+     "2"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 332.7,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "13",
+     "Bayernpartei"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 387.1,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "14",
+     "Bündnis Kultur"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 222.6,
+   "rows": [
+    [
+     "Ordn.-",
+     "NamedesWahlvorschlagsträgers",
+     "Gesamtzahl",
+     "Anzahl"
+    ],
+    [
+     "zahl",
+     "(Kennwort)",
+     "dergültigen",
+     "der"
+    ],
+    [
+     "Nr.",
+     null,
+     "Stimmen",
+     "Sitze"
+    ],
+    [
+     "1",
+     "Christlich-SozialeUnioninBayerne.V.",
+     "10.704.696",
+     "19"
+    ],
+    [
+     "2",
+     "FREIEWÄHLERBayern/FWFREIEWÄHLERMünchen",
+     "1.094.411",
+     "2"
+    ],
+    [
+     "3",
+     "AlternativefürDeutschland",
+     "2.545.402",
+     "5"
+    ],
+    [
+     "4",
+     "BÜNDNIS90/DIEGRÜNEN",
+     "11.401.001",
+     "21"
+    ],
+    [
+     "5",
+     "SozialdemokratischeParteiDeutschlands",
+     "8.242.273",
+     "15"
+    ],
+    [
+     "13",
+     "Bayernpartei",
+     "160.382",
+     "0"
+    ],
+    [
+     "14",
+     "BündnisKultur",
+     "375.929",
+     "1"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 440.6,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "1",
+     "Christlich-Soziale Union in Bayern e.V."
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 534.2,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Ba Mitglied, Testperson",
+     "5.000",
+     "1"
+    ],
+    [
+     "2",
+     "Ba Zweiter, Testperson",
+     "4.000",
+     "2"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 93.8,
+   "rows": [
+    [
+     "Wahlvorschlag",
+     "Kennwort"
+    ],
+    [
+     "Ordnungszahl",
+     ""
+    ],
+    [
+     "2",
+     "FREIE WÄHLER Bayern / FW FREIE WÄHLER München"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 188.3,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname",
+     "gültige",
+     "Bewerber"
+    ],
+    [
+     null,
+     null,
+     "Stimmen",
+     "Nr."
+    ],
+    [
+     "1",
+     "Ba Dritter, Testperson",
+     "1.083",
+     "1"
+    ]
+   ]
+  }
+ ]
+]

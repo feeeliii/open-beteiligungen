@@ -14,3 +14,12 @@ url = "https://lhm.muenchen.swm.de/dam/jcr:8969e884-a598-4480-bfbc-a57503bf0a61/
 stand = "2026-05-20"
 lizenz = "amtliches Werk (§ 5 UrhG)"
 format = "pdf"
+extractor = "muenchen_stadtrat"
+
+# Wahlperiode: Amtsantritt 1. Mai 2026 (laut Amtsblatt sind Niederlegungen "vor dem 01.05.2026"
+# schon berücksichtigt), Ende nach sechs Jahren. "fraktion" ist hier der Wahlvorschlag (Liste),
+# nicht die spätere Fraktion im Stadtrat (z. B. Grüne + Rosa Liste).
+[mandat]
+funktion = "Stadtrat"
+von = "2026-05-01"
+bis = "2032-04-30"
