@@ -2,7 +2,7 @@
 -- Vergleicht je Unternehmen die Besetzung (ohne Geschäftsführung) von Jahr zu Jahr.
 WITH sitz AS (
     SELECT DISTINCT g.unternehmen_id, g.person_id, g.berichtsjahr
-    FROM gremiensitz g
+    FROM gremiensitz_aktuell g
     WHERE g.gremium <> 'Geschäftsführung'
 ),
 jahre AS (
