@@ -1,0 +1,192 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import { url, datum } from '../../../lib/helfer';
+import koerperschaften from '../../../data/koerperschaften.json';
+import fragen from '../../../data/fragen.json';
+
+export function getStaticPaths() {
+  return (koerperschaften as any[]).filter((k) => (fragen as any)[k.id]).map((k) => ({ params: { id: k.id }, props: { k } }));
+}
+const { k } = Astro.props as { k: any };
+const f = (fragen as any)[k.id];
+
+const FARBEN: Record<string, string> = {
+  // Okabe-Ito-Palette: auch bei Farbsehschwäche unterscheidbar
+  'Amt: Stadtspitze/Senat': '#D55E00',
+  'Amt: Referate/Staatssekretariate': '#009E73',
+  'Mandat: Stadtrat/Parlament': '#0072B2',
+  'ohne Mandat oder Amt': '#C4C7CC',
+};
+const KAT = Object.keys(FARBEN);
+const pct = (x: number) => `${Math.round(x * 100)} %`;
+const anteil = (a: number, b: number) => (b ? a / b : 0);
+
+// 1. Posten
+const top = f.posten[0];
+const maxPosten = top?.anzahl ?? 1;
+
+// 2. Mandats- und Amtsträger:innen
+const anteilWort = k.typ === 'Stadt' ? 'Stadt' : 'Land';
+const zahlDe = (x: number) => x.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+const p = f.politik;
+const politisch = p.summe - (p.gesamt['ohne Mandat oder Amt'] ?? 0);
+
+// 3. Fraktionen
+const parlamentName = f.parlament === 'Abgeordnetenhaus' ? 'Abgeordnetenhaus' : 'Stadtrat';
+const mitgliedWort = f.parlament === 'Abgeordnetenhaus' ? 'Abgeordneten' : 'Stadtratsmitglieder';
+const mitgliedWortDativ = f.parlament === 'Abgeordnetenhaus' ? 'Abgeordneten' : 'Stadtratsmitgliedern';
+const fr = f.fraktionen.filter((x: any) => x.mitglieder > 0);
+const maxAnteil = Math.max(0.01, ...fr.flatMap((x: any) => [x.anteil_parlament, x.anteil_sitze]));
+const ueber = [...fr].sort((a: any, b: any) => (b.anteil_sitze - b.anteil_parlament) - (a.anteil_sitze - a.anteil_parlament))[0];
+const unter = [...fr].sort((a: any, b: any) => (a.anteil_sitze - a.anteil_parlament) - (b.anteil_sitze - b.anteil_parlament))[0];
+
+// 4. Verflechtung
+const paar = f.paare[0];
+---
+<Basis titel={`Fragen an die Daten · ${k.name}`}>
+  <p class="leise klein"><a href={url()}>Karte</a> › <a href={url(`k/${k.id}/`)}>{k.name}</a> › Fragen an die Daten</p>
+  <h1>Fragen an die Daten: {k.name}</h1>
+  <p class="leise">Berichtsjahr {f.jahr}, Stand {datum(f.stand)}. Gezählt werden Sitze, die zum Stichtag bestehen.
+    „Kontrollsitz“ heißt: Sitz in Aufsichtsrat, Verwaltungsrat, Beirat oder einem ähnlichen Gremium, nicht in der Geschäftsführung.</p>
+  <nav class="inhalt">
+    <a href="#posten">Wer hat die meisten Posten?</a>
+    <a href="#politik">Wie viel Kontrolle liegt bei Mandats- und Amtsträger:innen?</a>
+    {fr.length > 0 && <a href="#fraktionen">Welche Fraktion besetzt die meisten Sitze?</a>}
+    <a href="#paare">Welche Unternehmen kontrollieren dieselben Leute?</a>
+  </nav>
+
+  <section id="posten">
+    <h2>Wer hat die meisten Posten?</h2>
+    <p class="antwort">{f.mehrfach} Personen sitzen in drei oder mehr Kontrollgremien.
+      {top && <>Am meisten hat <a href={url(`p/${top.id}/`)}>{top.name}</a>: {top.anzahl} Gremien{top.vorsitz ? `, davon ${top.vorsitz} mit Vorsitz` : ''}.</>}</p>
+    <ul class="legende">{KAT.map((kk) => <li><span style={`background:${FARBEN[kk]}`}></span>{kk}</li>)}</ul>
+    <ol class="balken">
+      {f.posten.map((x: any) => (
+        <li>
+          <div class="beschriftung"><a href={url(`p/${x.id}/`)}>{x.name}</a>
+            <span class="leise klein">{x.funktion || 'kein Mandat oder Amt erfasst'}</span></div>
+          <div class="spur">
+            <span class="fuell" style={`width:${(x.anzahl / maxPosten) * 100}%;background:${FARBEN[x.kat]}`}></span>
+            <b>{x.anzahl}</b>{(x.vorsitz + x.stellv) > 0 && <span class="leise klein">&nbsp;· {x.vorsitz} Vorsitz, {x.stellv} Stellv.</span>}
+          </div>
+          <details class="klein"><summary>Gremien</summary>
+            <ul>{x.unternehmen.map((u: any) => <li><a href={url(`u/${u.id}/`)}>{u.name}</a> <span class="leise">({u.rolle})</span></li>)}</ul>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="politik">
+    <h2>Wie viel Kontrolle liegt bei Mandats- und Amtsträger:innen?</h2>
+    <p class="antwort">{pct(anteil(politisch, p.summe))} der {p.summe} Kontrollsitze haben Mandats- und Amtsträger:innen:
+      Mitglieder im {parlamentName}, Stadtspitze/Senat, Referate/Staatssekretariate. Die übrigen gehen an Personen ohne erfasstes Mandat oder Amt:
+      Beschäftigtenvertretung, Fachleute, Vertretung anderer Gesellschafter.</p>
+    <ul class="legende">{KAT.map((kk) => <li><span style={`background:${FARBEN[kk]}`}></span>{kk}: {p.gesamt[kk]}</li>)}</ul>
+    <div class="stapel gross" role="img" aria-label="Anteile der Kontrollsitze nach Funktion">
+      {KAT.map((kk) => p.gesamt[kk] > 0 && (
+        <span style={`flex:${p.gesamt[kk]};background:${FARBEN[kk]}`} title={`${kk}: ${p.gesamt[kk]}`}>
+          {anteil(p.gesamt[kk], p.summe) >= 0.07 && pct(anteil(p.gesamt[kk], p.summe))}</span>
+      ))}
+    </div>
+    <h3>In den größten Gremien</h3>
+    <p class="leise klein">Hinter dem Namen: Anteil {k.typ === 'Stadt' ? 'der Stadt' : 'des Landes'} am Unternehmen, über Beteiligungsketten durchgerechnet.</p>
+    <ol class="balken">
+      {p.unternehmen.map((u: any) => (
+        <li>
+          <div class="beschriftung"><span><a href={url(`u/${u.id}/`)}>{u.name}</a>
+            {u.staatsanteil != null && <span class="leise klein" title={`Anteil von ${k.name}, über Beteiligungsketten durchgerechnet`}> · {anteilWort} {zahlDe(u.staatsanteil)} %</span>}</span></div>
+          <div class="spur">
+            <div class="stapel" style={`width:${(u.summe / p.unternehmen[0].summe) * 100}%`}>
+              {KAT.map((kk) => u.nach_kat[kk] > 0 && <span style={`flex:${u.nach_kat[kk]};background:${FARBEN[kk]}`} title={`${kk}: ${u.nach_kat[kk]}`}></span>)}
+            </div>
+            <b>{u.summe}</b><span class="leise klein">&nbsp;· {u.summe - (u.nach_kat['ohne Mandat oder Amt'] ?? 0)} mit Mandat oder Amt</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {fr.length > 0 && (
+    <section id="fraktionen">
+      <h2>Welche Fraktion besetzt die meisten Kontrollsitze, gemessen an ihrer Stärke?</h2>
+      <p class="antwort">
+        {ueber && ueber.anteil_sitze > ueber.anteil_parlament && <>Am stärksten überrepräsentiert ist {ueber.fraktion}:
+          {pct(ueber.anteil_parlament)} der {mitgliedWort}, aber {pct(ueber.anteil_sitze)} der Kontrollsitze, die an {mitgliedWort} gehen. </>}
+        {unter && unter.anteil_sitze < unter.anteil_parlament && <>Am stärksten unterrepräsentiert ist {unter.fraktion}:
+          {pct(unter.anteil_parlament)} der {mitgliedWort}, {pct(unter.anteil_sitze)} der Sitze.</>}
+      </p>
+      <table class="fraktionen">
+        <thead><tr><th>Fraktion / Liste</th><th>Anteil {parlamentName} <span class="muster grau"></span> und Kontrollsitze <span class="muster blau"></span></th><th class="zahl">Sitze</th></tr></thead>
+        <tbody>
+          {fr.map((x: any) => (
+            <tr>
+              <td>{x.fraktion}<br /><span class="leise klein">{x.mitglieder} Mitglieder, {x.personen_mit_sitz} mit Sitz</span></td>
+              <td>
+                <div class="doppel"><span class="grau" style={`width:${(x.anteil_parlament / maxAnteil) * 100}%`}></span><small>{pct(x.anteil_parlament)}</small></div>
+                <div class="doppel"><span class="blau" style={`width:${(x.anteil_sitze / maxAnteil) * 100}%`}></span><small>{pct(x.anteil_sitze)}</small></div>
+              </td>
+              <td class="zahl">{x.sitze}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="leise klein">Gezählt werden alle Kontrollsitze von {mitgliedWortDativ} zum Stichtag, auch wenn sie zugleich ein Amt in
+        der Stadtspitze oder im Senat haben. In München ist die „Fraktion“ hier die Liste, auf der jemand gewählt wurde.</p>
+    </section>
+  )}
+
+  <section id="paare">
+    <h2>Welche Unternehmen werden von denselben Leuten kontrolliert?</h2>
+    <p class="antwort">{f.paare_gesamt} Unternehmenspaare teilen sich mindestens zwei Personen in Geschäftsführung oder Gremien.
+      {paar && <>Am engsten verbunden: <a href={url(`u/${paar.a}/`)}>{paar.a_name}</a> und <a href={url(`u/${paar.b}/`)}>{paar.b_name}</a>
+        mit {paar.anzahl} gemeinsamen Personen.</>}</p>
+    <ol class="paare">
+      {f.paare.map((x: any) => (
+        <li>
+          <span class="zahlmarke">{x.anzahl}</span>
+          <div><a href={url(`u/${x.a}/`)}>{x.a_name}</a> <span class="leise">und</span> <a href={url(`u/${x.b}/`)}>{x.b_name}</a><br />
+            <span class="leise klein">{x.personen.join(', ')}</span></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+
+  <p class="leise klein">Personen werden über den Namen innerhalb der Körperschaft zugeordnet; Gleichnamige sind möglich.
+    Jede Angabe lässt sich auf den Unternehmens- und Personenseiten bis zur Quelle zurückverfolgen.
+    „Mandat“ meint gewählte Mitglieder von Stadtrat oder Parlament, „Amt“ Stadtspitze, Senat, Referate und Staatssekretariate.</p>
+</Basis>
+
+<style>
+  .inhalt { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0.5rem; }
+  .inhalt a { background: var(--flaeche); border-radius: 999px; padding: 0.25rem 0.8rem; text-decoration: none; font-size: 0.9rem; }
+  section { border-top: 1px solid var(--linie); margin-top: 2.2rem; }
+  section h2 { font-size: 1.4rem; margin-top: 1.4rem; }
+  .antwort { font-size: 1.08rem; max-width: 46rem; }
+  .balken { list-style: none; padding: 0; margin: 1rem 0; }
+  .balken li { display: grid; grid-template-columns: minmax(12rem, 22rem) 1fr; gap: 0.2rem 1rem; align-items: center;
+    padding: 0.35rem 0; border-bottom: 1px solid #f0f0f3; }
+  @media (max-width: 45rem) { .balken li { grid-template-columns: 1fr; } }
+  .beschriftung { display: flex; flex-direction: column; line-height: 1.25; }
+  .spur { display: flex; align-items: center; gap: 0.5rem; }
+  .fuell { display: block; height: 0.9rem; border-radius: 3px; min-width: 3px; }
+  .balken details { grid-column: 1 / -1; }
+  .balken details summary { margin: 0; font-size: 0.8rem; }
+  .stapel { display: flex; height: 0.9rem; border-radius: 3px; overflow: hidden; }
+  .stapel span { display: block; }
+  .stapel.gross { height: 2.2rem; border-radius: 6px; margin: 1rem 0 0.5rem; }
+  .stapel.gross span { color: #fff; font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; padding-left: 0.5rem; }
+  .legende { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0; font-size: 0.85rem; }
+  .legende span { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -1px; }
+  .fraktionen td { vertical-align: middle; }
+  .doppel { display: flex; align-items: center; gap: 0.4rem; margin: 2px 0; }
+  .doppel span { display: block; height: 0.7rem; border-radius: 2px; min-width: 2px; }
+  .doppel small { color: var(--leise); }
+  .grau { background: #C4C7CC; } .blau { background: #0072B2; }
+  .muster { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; vertical-align: -1px; }
+  .paare { list-style: none; padding: 0; }
+  .paare li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f3; }
+  .zahlmarke { min-width: 2rem; height: 2rem; border-radius: 50%; background: var(--akzent-hell); color: var(--akzent);
+    font-weight: 700; display: flex; align-items: center; justify-content: center; }
+</style>

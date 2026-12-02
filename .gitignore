@@ -4,6 +4,7 @@ data/raw/
 # Die Datenbank wird aus den CSV-Dateien gebaut
 data/*.db
 data/*.db-journal
+data/datasette.json
 
 # Python
 __pycache__/

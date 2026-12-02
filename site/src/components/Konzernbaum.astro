@@ -1,0 +1,75 @@
+---
+import { url } from '../lib/helfer';
+interface Props { baum: any }
+const { baum } = Astro.props;
+---
+<p class="steuerung">
+  <button id="alle-auf">Alle aufklappen</button>
+  <button id="alle-zu">Alle zuklappen</button>
+  <span class="leise klein">Punkt mit Ring: hat Töchter, Klick klappt auf. Name: öffnet die Seite.</span>
+</p>
+<div id="baum" data-baum={JSON.stringify(baum)} data-basis={url()}></div>
+
+<script>
+  import * as d3 from 'd3';
+
+  const box = document.getElementById('baum')!;
+  const basis = box.dataset.basis!.replace(/\/$/, '');
+  const wurzel: any = d3.hierarchy(JSON.parse(box.dataset.baum!));
+  const zeilenhoehe = 22, spaltenbreite = 250, rand = { oben: 20, links: 20 };
+  const euro = (w: number | null) => w == null ? '' : w >= 1e9 ? `${(w / 1e9).toLocaleString('de-DE', { maximumFractionDigits: 1 })} Mrd. €`
+    : w >= 1e6 ? `${Math.round(w / 1e6).toLocaleString('de-DE')} Mio. €` : '';
+
+  wurzel.descendants().forEach((d: any, i: number) => {
+    d.uid = i;
+    d._kinder = d.children;
+    if (d.depth >= 1) d.children = null;    // anfangs nur die erste Ebene zeigen
+  });
+
+  function zeichnen() {
+    const layout = d3.tree().nodeSize([zeilenhoehe, spaltenbreite]);
+    layout(wurzel);
+    const knoten = wurzel.descendants();
+    let min = Infinity, max = -Infinity, tiefe = 0;
+    knoten.forEach((d: any) => { min = Math.min(min, d.x); max = Math.max(max, d.x); tiefe = Math.max(tiefe, d.depth); });
+    const breite = (tiefe + 1) * spaltenbreite + 260, hoehe = max - min + 2 * rand.oben;
+
+    const svg = d3.create('svg').attr('width', breite).attr('height', hoehe)
+      .attr('viewBox', `${-rand.links} ${min - rand.oben} ${breite} ${hoehe}`);
+    svg.append('g').attr('fill', 'none').attr('stroke', '#c9c9d1').attr('stroke-width', 1)
+      .selectAll('path').data(wurzel.links()).join('path')
+      .attr('d', d3.linkHorizontal().x((d: any) => d.y).y((d: any) => d.x) as any);
+    const k = svg.append('g').selectAll('g').data(knoten).join('g').attr('transform', (d: any) => `translate(${d.y},${d.x})`);
+    k.append('circle').attr('r', (d: any) => (d._kinder ? 5 : 3.5))
+      .attr('fill', (d: any) => (d._kinder && !d.children ? '#0b5fff' : '#fff'))
+      .attr('stroke', (d: any) => (d._kinder ? '#0b5fff' : '#868e96')).attr('stroke-width', 1.5)
+      .style('cursor', (d: any) => (d._kinder ? 'pointer' : 'default'))
+      .on('click', (_e: any, d: any) => { if (d._kinder) { d.children = d.children ? null : d._kinder; zeichnen(); } })
+      .append('title').text((d: any) => d._kinder ? `${d._kinder.length} Töchter` : '');
+    const text = k.append('text').attr('x', 9).attr('y', 4).attr('font-size', 12);
+    text.append('a').attr('href', (d: any) => (d.depth ? `${basis}/${d.data.href}` : null)).append('tspan')
+      .attr('fill', (d: any) => (d.depth ? '#0b5fff' : '#1d1d1f')).attr('font-weight', (d: any) => (d.depth ? 400 : 700))
+      .text((d: any) => d.data.name.length > 38 ? d.data.name.slice(0, 36) + '…' : d.data.name);
+    text.append('tspan').attr('fill', '#6b6b70').attr('font-size', 11)
+      .text((d: any) => [d.data.anteil != null ? ` ${d.data.anteil.toLocaleString('de-DE')} %` : '',
+        d._kinder ? ` · ${d._kinder.length} Töchter` : '', d.data.umsatz ? ` · ${euro(d.data.umsatz)}` : '',
+        d.data.weitere?.length ? ` · weitere: ${d.data.weitere.join(', ')}` : ''].join(''));
+    k.append('title').text((d: any) => d.data.name);
+    box.replaceChildren(svg.node()!);
+  }
+
+  document.getElementById('alle-auf')!.addEventListener('click', () => {
+    wurzel.descendants().forEach((d: any) => (d.children = d._kinder)); zeichnen();
+  });
+  document.getElementById('alle-zu')!.addEventListener('click', () => {
+    wurzel.descendants().forEach((d: any) => (d.children = d.depth >= 1 ? null : d._kinder)); zeichnen();
+  });
+  zeichnen();
+</script>
+
+<style>
+  .steuerung button { font: inherit; padding: 0.3rem 0.8rem; border: 1px solid var(--linie); background: #fff;
+    border-radius: 999px; cursor: pointer; margin-right: 0.3rem; }
+  #baum { overflow-x: auto; border: 1px solid var(--linie); border-radius: 10px; padding: 0.5rem 0; }
+  #baum :global(svg) { display: block; }
+</style>

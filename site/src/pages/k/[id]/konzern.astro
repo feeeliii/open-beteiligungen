@@ -1,0 +1,22 @@
+---
+import Basis from '../../../layouts/Basis.astro';
+import Konzernbaum from '../../../components/Konzernbaum.astro';
+import { url } from '../../../lib/helfer';
+import koerperschaften from '../../../data/koerperschaften.json';
+import baeume from '../../../data/baeume.json';
+
+export function getStaticPaths() {
+  return (koerperschaften as any[]).filter((k) => (baeume as any)[k.id]).map((k) => ({ params: { id: k.id }, props: { k } }));
+}
+const { k } = Astro.props as { k: any };
+const baum = (baeume as any)[k.id];
+const zaehlen = (n: any): number => (n.children ?? []).reduce((s: number, c: any) => s + 1 + zaehlen(c), 0);
+---
+<Basis titel={`Konzernstruktur · ${k.name}`}>
+  <p class="leise klein"><a href={url()}>Karte</a> › <a href={url(`k/${k.id}/`)}>{k.name}</a> › Konzernstruktur</p>
+  <h1>Wem gehört was?</h1>
+  <p class="leise">{zaehlen(baum)} Unternehmen in der Eigentumskette von {k.name}, nach dem jüngsten Bericht.
+    Jedes Unternehmen hängt am Gesellschafter mit dem größten Anteil; weitere Gesellschafter stehen dahinter.
+    Sortiert nach Umsatz.</p>
+  <Konzernbaum baum={baum} />
+</Basis>
