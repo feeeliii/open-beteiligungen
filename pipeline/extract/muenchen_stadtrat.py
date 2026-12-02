@@ -9,6 +9,10 @@ Das Amtsblatt ist zweispaltig, der Fließtext daher durcheinander; die Tabellen 
   - "Nr. | Familienname, Vorname | gültige Stimmen | Bewerber Nr.": erst die Gewählten, dann Listennachfolger.
     Gewählt ist, wer eine Nr. bis zur Zahl der Sitze hat.
 Tabellen werden in Lesereihenfolge sortiert: linke Spalte von oben nach unten, dann rechte.
+
+Verklebte Zeilen (mehrere Personen in einer Tabellenzeile) werden nicht geraten: Sie erscheinen als Hinweis und
+werden in der toml als [[nachtrag]] (ordnungszahl, nr, name, seite) ergänzt. Ein Nachtrag greift nur, wenn genau
+diese Nr. nicht schon gelesen wurde.
 """
 from __future__ import annotations
 
@@ -57,6 +61,29 @@ def ganzzahl(z: str | None) -> int | None:
     return int(z) if z.isdigit() else None
 
 
+def zeile_normal(r: list) -> list:
+    """Leere Zellen am Zeilenanfang weglassen (2020: manche Tabellen haben eine leere erste Spalte)."""
+    r = list(r or [])
+    while len(r) > 2 and not zelle(r[0]):
+        r = r[1:]
+    return r
+
+
+def ist_uebersicht(rows: list) -> bool:
+    """Übersicht der Sitzverteilung: Kopf beginnt mit "Ord" (Ordn.-/Ordnungs-zahl) und nennt die Sitze.
+    Die OB-Wahl hat einen ähnlichen Kopf, aber keine Sitze."""
+    kopf = " ".join(zelle(c) for r in rows[:3] for c in (r or []))
+    return bool(rows) and zelle((rows[0] or [""])[0]).startswith("Ord") and "Sitze" in kopf
+
+
+def ist_personentabelle(rows: list) -> bool:
+    """Kopf "Nr." oder (Fortsetzung ohne Kopf) mindestens eine Zeile 'Nummer | Name …'."""
+    if rows and zelle(zeile_normal(rows[0])[0] if rows[0] else "").startswith("Nr."):
+        return True
+    return any(ganzzahl(r[0]) is not None and re.search(r"[A-Za-zÄÖÜäöü]", zelle(r[1]))
+               for r in (zeile_normal(x) for x in rows) if len(r) >= 3)
+
+
 def person(zelle_name: str) -> dict:
     """'Dr. Menges Evelyne, Geschäftsführerin …' -> Name 'Evelyne Menges', Titel 'Dr.', Beruf '…'."""
     text = zelle(zelle_name)
@@ -81,6 +108,7 @@ def parse(seiten: list[list[dict]], cfg: dict, ids_ordner: Path = IDS) -> tuple[
     begonnen: list[int] = []
     kopf_liste: int | None = None        # zuletzt gesehener Kopf (nur zur Kontrolle)
     gewaehlte: list[tuple[int, dict]] = []
+    gelesen_nr: set[tuple[int, int]] = set()
     nachfolger = 0
     hinweise: list[dict] = []
     uebersichten = 0
@@ -119,7 +147,7 @@ def parse(seiten: list[list[dict]], cfg: dict, ids_ordner: Path = IDS) -> tuple[
             kopf = zelle(rows[0][0]) if rows and rows[0] else ""
             if reihenfolge and alle_begonnen() and uebersichten > 1:
                 break                         # alle Listen begonnen und die nächste Wahl hat angefangen
-            if kopf.startswith("Ordn."):
+            if ist_uebersicht(rows):
                 uebersichten += 1
                 if uebersichten > 1:          # Übersicht der Bezirksausschüsse: nicht mehr auswerten
                     continue
@@ -135,8 +163,8 @@ def parse(seiten: list[list[dict]], cfg: dict, ids_ordner: Path = IDS) -> tuple[
                         kopf_liste = oz
                         if uebersichten == 1 and len(r) > 1 and zelle(r[1]):
                             namen[oz] = zelle(r[1])     # Kennwort mit Leerzeichen, schöner als in der Übersicht
-            elif kopf.startswith("Nr.") and uebersichten >= 1:
-                zeilen = [(ganzzahl(r[0]), r) for r in rows]
+            elif uebersichten >= 1 and ist_personentabelle(rows):
+                zeilen = [(ganzzahl(r[0]), r) for r in (zeile_normal(x) for x in rows) if r]
                 erste = next((nr for nr, _ in zeilen if nr is not None), None)
                 if erste is None:
                     continue
@@ -147,7 +175,7 @@ def parse(seiten: list[list[dict]], cfg: dict, ids_ordner: Path = IDS) -> tuple[
                 liste = liste_fuer(erste, nr_seite)
                 for nr, r in zeilen:
                     if nr is None:
-                        if zelle(r[0]) not in ("", "Nr."):
+                        if re.search(r"\d", zelle(r[0])):   # verschobene Zeile wie "N6r0."; Kopfzeilen nicht melden
                             hinweise.append({"seite": nr_seite, "liste": namen.get(liste), "zeile": " | ".join(map(zelle, r))})
                         continue
                     if liste is None:
@@ -156,9 +184,25 @@ def parse(seiten: list[list[dict]], cfg: dict, ids_ordner: Path = IDS) -> tuple[
                     if nr > sitze.get(liste, 0):
                         nachfolger += 1
                         continue
+                    if (liste, nr) in gelesen_nr:
+                        continue
+                    gelesen_nr.add((liste, nr))
                     gewaehlte.append((liste, person(r[1])))
         if uebersichten > 1 and alle_begonnen():
             break
+
+    # Nachträge aus der toml ([[nachtrag]]): für Zeilen, die im PDF verklebt oder verschoben sind.
+    # Nur ergänzen, was nicht schon gelesen wurde und tatsächlich ein gewählter Platz ist.
+    for n in cfg.get("nachtrag", []):
+        schluessel = (int(n["ordnungszahl"]), int(n["nr"]))
+        if schluessel in gelesen_nr:
+            hinweise.append({"seite": n.get("seite"), "liste": namen.get(schluessel[0]),
+                             "zeile": f"Nachtrag Nr. {schluessel[1]} ({n['name']}) unnötig: schon gelesen"})
+            continue
+        if schluessel[1] > sitze.get(schluessel[0], 0):
+            raise SystemExit(f"Nachtrag {n['name']}: Nr. {schluessel[1]} ist kein gewählter Platz")
+        gelesen_nr.add(schluessel)
+        gewaehlte.append((schluessel[0], {"name": n["name"], "titel": n.get("titel")}))
 
     reg_p = Register("person", ids_ordner)
     tab: dict[str, list[dict]] = {"koerperschaft": [{"id": k["id"], "ags": k["ags"], "name": k["name"], "typ": k["typ"]}],

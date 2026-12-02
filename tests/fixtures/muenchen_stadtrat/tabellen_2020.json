@@ -1,0 +1,301 @@
+[
+ [
+  {
+   "spalte": 0,
+   "top": 0.5,
+   "rows": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 0.5,
+   "rows": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 161,
+   "rows": [
+    [
+     "1.109.032"
+    ],
+    [
+     "562.245"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 218,
+   "rows": [
+    [
+     "Ord- nungs- zahl",
+     "Name des Wahlvorschlagsträgers (Kennwort)",
+     "Familienname, Vorname",
+     "Gesamtzahl der gültigen Stimmen"
+    ],
+    [
+     "1",
+     "Christlich-Soziale Union in Bayern e.V. (CSU)",
+     "Frank, Kristina Kommunalreferentin",
+     "158.773"
+    ],
+    [
+     "5",
+     "Sozialdemokratische Partei Deutschlands (SPD)",
+     "Reiter, Dieter Oberbürgermeister",
+     "401.856"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 0.5,
+   "rows": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 220,
+   "rows": [
+    [
+     "Ordnungs- zahl",
+     "Name des Wahlvorschlagsträgers (Kennwort)",
+     "Gesamtzahl der gültigen Stimmen",
+     "Anzahl der Sitze"
+    ],
+    [
+     "01",
+     "Christlich-Soziale Union in Bayern e.V. (CSU)",
+     "9.986.014",
+     "3"
+    ],
+    [
+     "02",
+     "BÜNDNIS 90/DIE GRÜNEN (GRÜNE)",
+     "11.762.516",
+     "2"
+    ],
+    [
+     "03",
+     "FREIE WÄHLER Bayern / FW FREIE WÄHLER München",
+     "1.008.400",
+     "1"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 196,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname, akademische Grade, Beruf",
+     "gültige Stimmen"
+    ],
+    [
+     "1",
+     "Frank Kristina, Kommunalreferentin, BA-Mitglied",
+     "210.613"
+    ],
+    [
+     "2",
+     "Pretzl Manuel, Dipl.-Kaufmann, Bürgermeister",
+     "168.710"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 0.5,
+   "rows": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 115,
+   "rows": [
+    [
+     "3",
+     "Dr. Theiss Hans, Arzt, ea. Stadtrat",
+     "159.568"
+    ],
+    [
+     "4",
+     "Wiepcke Dorothea, Strategiereferentin",
+     "132.341"
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 649,
+   "rows": [
+    [
+     null,
+     "Nr.",
+     "Familienname, Vorname",
+     null,
+     "gültige Stimmen"
+    ],
+    [
+     null,
+     "1",
+     "Habenschaden Katrin, Dipl.-Betriebswirtin, ea. Stadträtin",
+     null,
+     "246.366"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 115,
+   "rows": [
+    [
+     "2",
+     "Hanusch Anna, Architektin, ea. Stadträtin",
+     "201.796"
+    ],
+    [
+     "3",
+     "Gökmenoglu Nimet, M.A.",
+     "161.628"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 741,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname, akademische Grade, Beruf",
+     "gültige Stimmen"
+    ],
+    [
+     "1",
+     "Mehling Hans-Peter, Logistiker, BA-Mitglied",
+     "27.412"
+    ],
+    [
+     "2",
+     "Schabl Rudolf, Sanitäter",
+     "26.104"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "spalte": 0,
+   "top": 0.5,
+   "rows": [
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ]
+  },
+  {
+   "spalte": 0,
+   "top": 220,
+   "rows": [
+    [
+     "Ordnungs- zahl",
+     "Name des Wahlvorschlagsträgers (Kennwort)",
+     "Gesamtzahl der gültigen Stimmen",
+     "Anzahl der Sitze"
+    ],
+    [
+     "01",
+     "Christlich-Soziale Union in Bayern e.V. (CSU)",
+     "44.000",
+     "5"
+    ]
+   ]
+  },
+  {
+   "spalte": 1,
+   "top": 200,
+   "rows": [
+    [
+     "Nr.",
+     "Familienname, Vorname, akademische Grade, Beruf",
+     "gültige Stimmen"
+    ],
+    [
+     "1",
+     "Bezirk Bertha, Testperson",
+     "3.000"
+    ]
+   ]
+  }
+ ]
+]

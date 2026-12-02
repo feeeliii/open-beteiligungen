@@ -1,0 +1,50 @@
+# Münchner Stadtrat, gewählt am 15. März 2020: Amtsblatt Sondernummer 3/2020 (Gewählte und Listennachfolger)
+# Hinweis: Das Ergebnis wurde mit Bescheid der Regierung von Oberbayern vom 16.12.2020 geringfügig korrigiert;
+# Nachrücker während der Wahlperiode (z. B. 2025) sind hier nicht enthalten.
+
+[koerperschaft]
+id = "muenchen"
+ags = "09162000"
+name = "Landeshauptstadt München"
+typ = "Stadt"
+
+[quelle]
+id = "muenchen-stadtrat-2020"
+titel = "Amtsblatt der Landeshauptstadt München, Sondernummer 3/2020"
+herausgeber = "Landeshauptstadt München"
+url = "https://stadt.muenchen.de/dam/jcr:d9f79d6c-d2e4-47d6-9ec6-da4a88a05807/Amtsblatt_SN3_X3.pdf"
+stand = "2020-04-22"
+lizenz = "amtliches Werk (§ 5 UrhG)"
+format = "pdf"
+extractor = "muenchen_stadtrat"
+
+[mandat]
+funktion = "Stadtrat"
+von = "2020-05-01"
+bis = "2026-04-30"
+
+# Seite 4: Nr. 14–17 der Grünen stehen im PDF in einer verklebten Tabellenzeile.
+# Bereits gelesene Nummern überspringt der Extraktor (Hinweis "unnötig").
+[[nachtrag]]
+ordnungszahl = 2
+nr = 14
+name = "Gudrun Lux"
+seite = 4
+
+[[nachtrag]]
+ordnungszahl = 2
+nr = 15
+name = "Christian Smolka"
+seite = 4
+
+[[nachtrag]]
+ordnungszahl = 2
+nr = 16
+name = "Beppo Brem"
+seite = 4
+
+[[nachtrag]]
+ordnungszahl = 2
+nr = 17
+name = "Florian Schönemann"
+seite = 4

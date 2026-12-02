@@ -1,0 +1,20 @@
+# Stadtspitze und Referent:innen (berufsmäßige Stadtratsmitglieder) der Landeshauptstadt München.
+# Von Hand gepflegt in sources/manuell/muenchen-aemter.csv, je Zeile mit Beleg-URL.
+# Leeres "von"/"bis" = nicht geprüft (gilt dann als unbegrenzt); siehe Spalte "hinweis".
+
+[koerperschaft]
+id = "muenchen"
+ags = "09162000"
+name = "Landeshauptstadt München"
+typ = "Stadt"
+
+[quelle]
+id = "muenchen-aemter-manuell"
+titel = "Ämter der Stadtspitze München (von Hand gepflegt, Belege je Zeile)"
+herausgeber = "open-beteiligungen"
+url = "sources/manuell/muenchen-aemter.csv"
+stand = "2026-12-02"
+lizenz = "CC BY 4.0"
+format = "csv"
+extractor = "manuell_aemter"
+datei = "sources/manuell/muenchen-aemter.csv"

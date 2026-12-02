@@ -80,3 +80,50 @@ class TestStadtrat(unittest.TestCase):
         self.assertEqual(self.mandate["Simone Burger"]["fraktion"], "SozialdemokratischeParteiDeutschlands")
         gruene = next(b for b in self.bericht if b["sitze"] == 21)
         self.assertEqual(gruene["gelesen"], 3)   # Fuchs, Gökmenoğlu, Langmeier (Nr. 16); nicht die SPD-Leute
+
+
+class TestStadtrat2020(unittest.TestCase):
+    """Aufbau des Amtsblatts 3/2020: Kopf "Ordnungs- zahl", keine Wahlvorschlag-Köpfe, Fortsetzungen ohne
+    Kopfzeile, teils leere erste Spalte, nur drei Spalten (ohne Bewerber-Nr.). Zeilen aus dem Original, gekürzt."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        seiten = json.loads((FIX.parent / "tabellen_2020.json").read_text(encoding="utf-8"))
+        cfg = dict(CFG, mandat={"funktion": "Stadtrat", "von": "2020-05-01", "bis": "2026-04-30"})
+        cls.tab, cls.bericht = parse(seiten, cfg, Path(cls.tmp.name))
+        namen = {p["id"]: p["name"] for p in cls.tab["person"]}
+        cls.mandate = {namen[m["person_id"]]: m for m in cls.tab["ratsmandat"]}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_sitze_je_liste(self):
+        self.assertEqual([(b["sitze"], b["gelesen"]) for b in self.bericht], [(3, 3), (2, 2), (1, 1)])
+
+    def test_zuordnung(self):
+        self.assertEqual(self.mandate["Hans Theiss"]["fraktion"], "Christlich-Soziale Union in Bayern e.V. (CSU)")
+        self.assertEqual(self.mandate["Katrin Habenschaden"]["fraktion"], "BÜNDNIS 90/DIE GRÜNEN (GRÜNE)")
+        self.assertEqual(self.mandate["Hans-Peter Mehling"]["bis"], "2026-04-30")
+        self.assertNotIn("Dieter Reiter", self.mandate)          # OB-Wahl-Tabelle ist keine Übersicht
+        self.assertNotIn("Bertha Bezirk", self.mandate)          # Bezirksausschuss
+        self.assertEqual(self.tab["_hinweise"], [])
+
+
+class TestNachtrag(unittest.TestCase):
+    def test_nachtrag_nur_wenn_fehlend(self):
+        seiten = json.loads((FIX.parent / "tabellen_2020.json").read_text(encoding="utf-8"))
+        cfg = dict(CFG, mandat={"funktion": "Stadtrat", "von": "2020-05-01", "bis": "2026-04-30"})
+        # Grüne Nr. 2 (Hanusch) aus der Tabelle entfernen, als wäre die Zeile verklebt
+        for t in seiten[3]:
+            t["rows"] = [r for r in t["rows"] if not (r and r[0] == "2" and "Hanusch" in (r[1] or ""))]
+        cfg["nachtrag"] = [{"ordnungszahl": 2, "nr": 2, "name": "Anna Hanusch", "seite": 4},
+                           {"ordnungszahl": 1, "nr": 1, "name": "Kristina Frank", "seite": 3}]   # schon gelesen
+        with tempfile.TemporaryDirectory() as d:
+            tab, bericht = parse(seiten, cfg, Path(d))
+        self.assertEqual([(b["sitze"], b["gelesen"]) for b in bericht], [(3, 3), (2, 2), (1, 1)])
+        namen = [p["name"] for p in tab["person"]]
+        self.assertEqual(namen.count("Kristina Frank"), 1)
+        self.assertIn("Anna Hanusch", namen)
+        self.assertTrue(any("unnötig" in h["zeile"] for h in tab["_hinweise"]))
