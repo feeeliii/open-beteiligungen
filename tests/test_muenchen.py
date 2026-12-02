@@ -12,8 +12,11 @@ from pipeline.extract.muenchen_pdf import kennzahlen, parse, person_zeile
 
 FIX = Path(__file__).parent / "fixtures" / "muenchen" / "seiten.json"
 
-SEITE_413 = """Ver- und Entsorgung
-Stadtwerke München GmbH
+# Konzernblatt vor dem Datenblatt der Stadtwerke (S. 408 ff.). Liegen die echten Seiten im Fixture
+# (python -m tests.fixture_seiten muenchen 408-413), werden die verwendet; sonst dieser Nachbau.
+# Die Konzernzahlen sind absichtlich anders als die der GmbH: Sie dürfen nicht bei der GmbH landen.
+KONZERN_NACHBAU = ["""Stadtwerke München
+Stadtwerke München GmbH - Konzern
 Rechtsform: GmbH
 Betreuungsreferat: Referat für Arbeit und Wirtschaft
 Firmensitz: Emmy-Noether-Straße 2
@@ -23,7 +26,14 @@ Stand der Firmendaten: 30.06.2025
 Gesellschafter
 Kapitalanteil
 Landeshauptstadt München 485.000 Tsd. € 100,00 %
-413"""
+Beschäftigte
+2021 2022 2023 2024 2025
+Durchschnittliches Vollzeitäquivalent 9.000,00 9.100,00 9.200,00 9.999,00
+408""", """Stadtwerke München GmbH - Konzern
+Bilanzdaten (in Tsd. €)
+2021 2022 2023 2024 2025
+Summe Aktiva 1,00 2,00 3,00 4,00
+409"""]
 
 CFG = {
     "koerperschaft": {"id": "muenchen", "ags": "09162000", "name": "Landeshauptstadt München", "typ": "Stadt"},
@@ -36,7 +46,8 @@ class TestMuenchen(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         seiten = json.loads(FIX.read_text(encoding="utf-8"))
-        cls.pages = [SEITE_413] + [seiten[str(n)] for n in range(414, 419)] + [seiten["573"], seiten["574"]]
+        konzern = [seiten[str(n)] for n in range(408, 414)] if "408" in seiten else KONZERN_NACHBAU
+        cls.pages = konzern + [seiten[str(n)] for n in range(414, 419)] + [seiten["573"], seiten["574"]]
         cls.tmp = tempfile.TemporaryDirectory()
         cls.tab, cls.bericht = parse(cls.pages, CFG, Path(cls.tmp.name))
 
@@ -49,7 +60,8 @@ class TestMuenchen(unittest.TestCase):
 
     def test_datenblaetter(self):
         self.assertEqual([b["unternehmen"] for b in self.bericht], ["Stadtwerke München GmbH", "Gasversorgung Germering GmbH"])
-        self.assertEqual(self.bericht[0]["seite"], "1–6")
+        # Konzernblatt wird übersprungen; die Seitenangabe nennt Konzernkopf und GmbH-Seiten
+        self.assertRegex(self.bericht[0]["seite"], r"^1, \d+–\d+$")
 
     def test_personen_swm(self):
         swm = self.firma("Stadtwerke München GmbH")["id"]
@@ -161,7 +173,7 @@ class TestSonderfaelle(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
-        cls.tab, cls.bericht = parse([SEITE_413] + SONDERFAELLE, CFG, Path(cls.tmp.name))
+        cls.tab, cls.bericht = parse(KONZERN_NACHBAU + SONDERFAELLE, CFG, Path(cls.tmp.name))
         cls.b = {b["unternehmen"]: b for b in cls.bericht}
 
     @classmethod

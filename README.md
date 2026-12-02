@@ -4,7 +4,7 @@ Offene Daten zu öffentlichen Unternehmen in Deutschland: Wer gehört wem, und w
 
 Länder und Kommunen besitzen Tausende Unternehmen, von Stadtwerken über Kliniken bis zu Wohnungsgesellschaften. Die Angaben dazu stehen verstreut in Beteiligungsberichten, meist als PDF. Dieses Projekt führt sie in einer offenen, quellengenauen Datenbank zusammen.
 
-**Stand:** Aufbau. Erfasst sind das Land Berlin (direkte Beteiligungen) und die Landeshauptstadt München (in Arbeit).
+**Stand:** Aufbau. Erfasst sind das Land Berlin (direkte Beteiligungen) und die Landeshauptstadt München (Berichte 2023–2025, Zeitreihe der Gremien).
 
 ## Grundsätze
 
@@ -78,7 +78,7 @@ Von Hand gepflegt werden:
 | Körperschaft | Quelle | Lizenz |
 | --- | --- | --- |
 | Land Berlin | [Beteiligungsdaten des Landes Berlin](https://daten.berlin.de/ckanid/e8fa1d67-0bc9-4991-80f8-864a89d0b7a9), Senatsverwaltung für Finanzen | CC BY |
-| Landeshauptstadt München | [Finanzdaten- und Beteiligungsbericht 2025](https://stadt.muenchen.de/infos/finanzdaten-beteiligungsbericht.html), Stadtkämmerei (PDF) | ungeklärt |
+| Landeshauptstadt München | [Finanzdaten- und Beteiligungsberichte 2023–2025](https://stadt.muenchen.de/infos/finanzdaten-beteiligungsbericht.html), Stadtkämmerei (PDF) | ungeklärt |
 
 ## Lizenzen
 

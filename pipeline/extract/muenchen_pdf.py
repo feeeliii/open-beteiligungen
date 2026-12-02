@@ -1,6 +1,7 @@
 """Liest den Finanzdaten- und Beteiligungsbericht der Landeshauptstadt München (PDF).
 
-Aufruf:  python -m pipeline.extract.muenchen_pdf
+Aufruf:  python -m pipeline.extract.muenchen_pdf                 (aktueller Bericht, sources/muenchen.toml)
+         python -m pipeline.extract.muenchen_pdf muenchen-2024   (älterer Jahrgang)
 
 Ein Datenblatt beginnt auf der Seite mit der Zeile "Rechtsform: …"; die Zeile davor ist der Firmenname.
 Aus jedem Datenblatt werden gelesen: Stammdaten, Gesellschafter (-> Beteiligungen), Geschäftsführung,
@@ -11,8 +12,11 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import hashlib
+import itertools
 import json
 import re
+import sys
+from collections import Counter
 from pathlib import Path
 
 from ..common import RAW, ROOT, load_source, write_table
@@ -44,7 +48,12 @@ DATUM_RE = re.compile(r"(\d{2})\.(\d{2})\.(\d{4})")
 GESELLSCHAFTER_RE = re.compile(r"^(?P<name>.+?)\s+(?P<betrag>[\d.,]+)\s+Tsd\.\s*€\s+(?P<pct>[\d.,]+)\s*%$")
 TRAEGER_RE = re.compile(r"^(?P<name>.+?)\s+alleinige[rs]?\s+Träger(?:in)?$")
 TITEL_RE = re.compile(r"^((?:Prof\.|Dr\.-Ing\.|Dr\.|med\.|h\.\s?c\.|Ph\.D\.|Dipl\.-\S+)\s*)+")
-FIRMA_RE = re.compile(r"\b(GmbH|mbH|AG|KG|Ltd|S\.L\.|AS|AB|SAS|LLC|e\.\s?V\.)\b")
+# Firmen und Organisationen (stehen in Personenlisten, sind aber keine Personen)
+KONZERN_RE = re.compile(r"\s*[-–]\s*Konzern$")  # "Stadtwerke München GmbH - Konzern"
+FIRMA_RE = re.compile(
+    r"\b(?:GmbH|mbH|AG|KG|Ltd|LLC|SAS|AS|AB)\b|\b(?:S\.L\.|B\.V\.|e\.\s?V\.)"
+    r"|kammer\b|[Vv]erband\b|[Vv]erein\b|[Cc]lub\b|\b(?:Stadt|Landeshauptstadt|Landkreis|Gemeinde|Freistaat"
+    r"|Bezirk|Stiftung|Universität|Hochschule)\b")
 JAHRE_RE = re.compile(r"^(20\d{2})(\s+20\d{2}){2,}$")
 ZAHL_RE = r"-?[\d.]+(?:,\d+)?"
 
@@ -100,12 +109,35 @@ def datenblaetter(pages: list[str]) -> list[dict]:
                 name = " ".join(zeilen[1:j]) if j > 1 else zeilen[0]
                 starts.append((i, name, zeilen[0] if j > 1 else ""))
                 break
+    def zeilen_von(a: int, b: int) -> list[str]:
+        return [z.strip() for p in pages[a:b] for z in p.splitlines() if z.strip()]
+
     blaetter = []
     for n, (i, name, bereich) in enumerate(starts):
-        ende = min(starts[n + 1][0] if n + 1 < len(starts) else len(pages), i + 8)
-        blaetter.append({"name": name, "bereich": bereich, "von": i + 1, "bis": ende,
-                         "zeilen": [z.strip() for p in pages[i:ende] for z in p.splitlines() if z.strip()]})
+        naechster = starts[n + 1][0] if n + 1 < len(starts) else len(pages)
+        ende = min(naechster, i + 8)
+        if KONZERN_RE.search(name):
+            # Konzernblatt (z. B. Stadtwerke, Flughafen, Messe, Münchner Wohnen): Danach folgt das Datenblatt der
+            # Muttergesellschaft selbst, ohne eigene "Rechtsform:"-Zeile; seine erste Seite beginnt mit ihrem Namen.
+            mutter = KONZERN_RE.sub("", name)
+            k = next((x for x in range(i + 1, naechster) if erste_zeile(pages[x]) == mutter), None)
+            if k is not None:
+                blaetter.append({"name": name, "bereich": bereich, "von": i + 1, "bis": k,
+                                 "zeilen": zeilen_von(i, k)})
+                # Stammdaten (Rechtsform, Gesellschafter) stehen nur im Kopf des Konzernblatts: bis zur ersten
+                # Jahreszeile übernehmen, damit keine Konzernzahlen bei der GmbH landen. GmbH-Seiten zuerst.
+                kopf = list(itertools.takewhile(lambda z: not JAHRE_RE.match(z), zeilen_von(i, k)))
+                ende_m = min(naechster, k + 8)
+                blaetter.append({"name": mutter, "bereich": bereich, "von": k + 1, "bis": ende_m,
+                                 "seite": f"{i + 1}, {k + 1}–{ende_m}",
+                                 "zeilen": zeilen_von(k, ende_m) + kopf})
+                continue
+        blaetter.append({"name": name, "bereich": bereich, "von": i + 1, "bis": ende, "zeilen": zeilen_von(i, ende)})
     return blaetter
+
+
+def erste_zeile(text: str) -> str:
+    return next((z.strip() for z in text.splitlines() if z.strip()), "")
 
 
 def feld(zeilen: list[str], key: str) -> str | None:
@@ -185,7 +217,7 @@ def parse(pages: list[str], cfg: dict, ids_ordner: Path = IDS) -> tuple[dict[str
     k, q = cfg["koerperschaft"], cfg["quelle"]
     qid, jahr_org, jahr_wirt = q["id"], q["berichtsjahr_organe"], q["jahr_wirtschaftsdaten"]
     reg_u, reg_p = Register("unternehmen", ids_ordner), Register("person", ids_ordner)  # leise, wenn nicht ids/
-    blaetter = [b for b in datenblaetter(pages) if not b["name"].endswith("Konzern")]
+    blaetter = [b for b in datenblaetter(pages) if not KONZERN_RE.search(b["name"])]
     namen = {b["name"] for b in blaetter}
 
     tab: dict[str, list[dict]] = {t: [] for t in ("koerperschaft", "quelle", "unternehmen", "beteiligung",
@@ -198,7 +230,8 @@ def parse(pages: list[str], cfg: dict, ids_ordner: Path = IDS) -> tuple[dict[str
     bericht: list[dict] = []
 
     for b in blaetter:
-        z, seite = b["zeilen"], f"{b['von']}–{b['bis']}" if b["bis"] > b["von"] else str(b["von"])
+        z = b["zeilen"]
+        seite = b.get("seite") or (f"{b['von']}–{b['bis']}" if b["bis"] > b["von"] else str(b["von"]))
         uid = reg_u.id_fuer(b["name"])
         hinweise: list[str] = []
         externe: list[str] = []
@@ -235,6 +268,7 @@ def parse(pages: list[str], cfg: dict, ids_ordner: Path = IDS) -> tuple[dict[str
         # Geschäftsführung und Kontrollgremium
         zaehler = {"gf": 0, "gremium": 0}
         gefuehrt_durch: list[str] = []
+        organisationen: list[str] = []
         nicht_besetzt: list[str] = []
         for koepfe, gf in ((GF_KOEPFE, True), (GREMIEN, False)):
             sec = abschnitt(z, koepfe)
@@ -251,8 +285,9 @@ def parse(pages: list[str], cfg: dict, ids_ordner: Path = IDS) -> tuple[dict[str
                     if not zaehler["gf" if gf else "gremium"] and not gefuehrt_durch:
                         hinweise.append(f"{gremium}: Zeile nicht gelesen: {line}")
                     break
-                if FIRMA_RE.search(p["name"]):  # Komplementär-Gesellschaft führt die KG, keine Person
-                    gefuehrt_durch.append(p["name"])
+                if FIRMA_RE.search(p["name"]):
+                    # in der Geschäftsführung: Komplementär-Gesellschaft; im Gremium: entsendende Organisation
+                    (gefuehrt_durch if gf else organisationen).append(p["name"])
                     continue
                 pid = reg_p.id_fuer(p["name"], k["id"])
                 personen.setdefault(pid, {"id": pid, "name": p["name"], "titel": p["titel"]})
@@ -277,7 +312,8 @@ def parse(pages: list[str], cfg: dict, ids_ordner: Path = IDS) -> tuple[dict[str
         bericht.append({"seite": seite, "unternehmen": b["name"], "bereich": b["bereich"],
                         "kapitalanteil_lhm": feld(z, "Kapitalanteil LHM:"), "geschaeftsfuehrung": zaehler["gf"],
                         "gefuehrt_durch": "; ".join(gefuehrt_durch), "nicht_besetzt": "; ".join(nicht_besetzt),
-                        "gremium": zaehler["gremium"], "umsatz": kz.get("umsatz"),
+                        "gremium": zaehler["gremium"], "organisationen_im_gremium": "; ".join(organisationen),
+                        "umsatz": kz.get("umsatz"),
                         "externe_gesellschafter": "; ".join(externe), "hinweise": " | ".join(hinweise)})
 
     # doppelte IDs zusammenführen (z. B. Person mit zwei Funktionen im selben Gremium)
@@ -292,16 +328,28 @@ def parse(pages: list[str], cfg: dict, ids_ordner: Path = IDS) -> tuple[dict[str
     return tab, bericht
 
 
-def extract() -> None:
-    cfg = load_source(SOURCE)
+STAND_RE = re.compile(r"Stand der Firmendaten:\s*(\d{2}\.\d{2}\.\d{4})")
+
+
+def extract(name: str = SOURCE) -> None:
+    """name = Datei in sources/, z. B. 'muenchen' (aktueller Bericht) oder 'muenchen-2024'."""
+    cfg = load_source(name)
     url = cfg["quelle"]["url"]
-    pdf = RAW / SOURCE / url.rsplit("/", 1)[-1]
+    pdf = RAW / name / url.rsplit("/", 1)[-1]
     if not pdf.exists():
-        raise SystemExit(f"Keine Rohdatei gefunden ({pdf}). Erst: python -m pipeline.fetch {SOURCE}")
+        raise SystemExit(f"Keine Rohdatei gefunden ({pdf}). Erst: python -m pipeline.fetch {name}")
     meta_path = pdf.with_name(pdf.name + ".meta.json")
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
 
-    tab, bericht = parse(seiten_lesen(pdf), cfg)
+    pages = seiten_lesen(pdf)
+    # Plausibilität: passt der Stand im PDF zur Angabe in sources/<name>.toml?
+    staende = Counter(m for p in pages for m in STAND_RE.findall(p))
+    if staende:
+        haeufigster = iso(staende.most_common(1)[0][0])
+        if haeufigster != cfg["quelle"].get("stand"):
+            print(f"WARNUNG: Stand der Firmendaten im PDF ist meist {haeufigster}, "
+                  f"in sources/{name}.toml steht {cfg['quelle'].get('stand')!r}")
+    tab, bericht = parse(pages, cfg)
     tab["quelle"][0].update({"abgerufen": meta.get("abgerufen"), "sha256": meta.get("sha256")})
 
     qid = cfg["quelle"]["id"]
@@ -323,4 +371,4 @@ def extract() -> None:
 
 
 if __name__ == "__main__":
-    extract()
+    extract(sys.argv[1] if len(sys.argv) > 1 else SOURCE)

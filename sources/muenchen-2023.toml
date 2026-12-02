@@ -1,0 +1,21 @@
+# Landeshauptstadt München: Finanzdaten- und Beteiligungsbericht 2023 (älterer Jahrgang für die Zeitreihe)
+# Übersicht: https://stadt.muenchen.de/infos/finanzdaten-beteiligungsbericht.html
+
+[koerperschaft]
+id = "muenchen"
+ags = "09162000"
+name = "Landeshauptstadt München"
+typ = "Stadt"
+
+[quelle]
+id = "muenchen-fdb-2023"
+titel = "Finanzdaten- und Beteiligungsbericht 2023 der Landeshauptstadt München"
+herausgeber = "Landeshauptstadt München, Stadtkämmerei"
+url = "https://stadt.muenchen.de/dam/jcr:d8bba180-ed08-4ac6-9be0-5b74db5b9e73/FDB_2023_WEB_final_Internet_V2.pdf"
+stand = "2023-06-30"  # im PDF steht auf jedem Datenblatt "30.06.2026" (Vorlagenfehler); die Warnung beim Extrahieren ist bekannt
+lizenz = ""         # TODO: wie 2025, beim Herausgeber klären
+format = "pdf"
+extractor = "muenchen_pdf"
+
+berichtsjahr_organe = 2023
+jahr_wirtschaftsdaten = 2022

@@ -45,3 +45,23 @@ class TestIds(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSchluesselUndZusammenfuehren(unittest.TestCase):
+    def test_liquidation_gleiche_id(self):
+        from pipeline.ids import schluessel_unternehmen
+        self.assertEqual(schluessel_unternehmen("Mobility inside Plattform GmbH i.L."),
+                         schluessel_unternehmen("Mobility inside Plattform GmbH"))
+
+    def test_zusammenfuehren(self):
+        import tempfile
+        from pathlib import Path
+        from pipeline.ids import Register, zusammenfuehren
+        with tempfile.TemporaryDirectory() as d:
+            reg = Register("person", Path(d))
+            a = reg.id_fuer("Jaqueline Charlier", "muenchen")
+            b = reg.id_fuer("Jacqueline Charlier", "muenchen")
+            reg.speichern()
+            self.assertEqual(zusammenfuehren("person", a, b, Path(d)), 1)
+            reg2 = Register("person", Path(d))
+            self.assertEqual(reg2.id_fuer("Jaqueline Charlier", "muenchen"), b)
