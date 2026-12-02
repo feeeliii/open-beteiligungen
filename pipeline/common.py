@@ -24,7 +24,7 @@ TABLES: dict[str, list[str]] = {
     "person": ["id", "name", "titel", "wikidata_id"],
     "gremiensitz": ["id", "person_id", "unternehmen_id", "gremium", "rolle", "von", "bis",
                     "berichtsjahr", "quelle_id", "seite"],
-    "ratsmandat": ["id", "person_id", "koerperschaft_id", "fraktion", "von", "bis", "quelle_id"],
+    "ratsmandat": ["id", "person_id", "koerperschaft_id", "funktion", "fraktion", "von", "bis", "quelle_id"],
     "kennzahl": ["id", "unternehmen_id", "jahr", "umsatz", "jahresergebnis", "bilanzsumme", "eigenkapital",
                  "investitionen", "zuschuss", "beschaeftigte", "verguetung_gf", "quelle_id", "seite"],
 }

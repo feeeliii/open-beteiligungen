@@ -64,10 +64,12 @@ CREATE TABLE gremiensitz (
     seite          TEXT
 );
 
+-- Politische Mandate und Ämter: Stadtrat, Abgeordnetenhaus, Senat, Oberbürgermeister, Referent:innen …
 CREATE TABLE ratsmandat (
     id               TEXT PRIMARY KEY,
     person_id        TEXT NOT NULL REFERENCES person(id),
     koerperschaft_id TEXT NOT NULL REFERENCES koerperschaft(id),
+    funktion         TEXT NOT NULL,     -- z. B. "Stadtrat", "Abgeordnetenhaus", "Senat", "Referent"
     fraktion         TEXT,
     von              TEXT,
     bis              TEXT,
@@ -94,6 +96,7 @@ CREATE INDEX idx_beteiligung_unternehmen ON beteiligung(unternehmen_id);
 CREATE INDEX idx_gremiensitz_person ON gremiensitz(person_id);
 CREATE INDEX idx_gremiensitz_unternehmen ON gremiensitz(unternehmen_id);
 CREATE INDEX idx_kennzahl_unternehmen ON kennzahl(unternehmen_id);
+CREATE INDEX idx_ratsmandat_person ON ratsmandat(person_id);
 
 -- Sitze, die zum Stand ihres Berichts bestehen. Berichte nennen auch Personen, die im Berichtszeitraum
 -- ausgeschieden sind ("bis 23.07.2024") oder später dazukommen; die zählen hier nicht.

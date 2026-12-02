@@ -1,0 +1,13 @@
+{"meta": {"result": {"count": 3, "total": 3}},
+ "data": [
+  {"id": 1, "type": "mandate", "politician": {"id": 11, "label": "Erika Musterfrau"},
+   "start_date": null, "end_date": null,
+   "fraction_membership": [{"fraction": {"label": "SPD (Berlin 2021 - 2026)"}, "valid_from": "2021-10-04", "valid_until": null}]},
+  {"id": 2, "type": "mandate", "politician": {"id": 12, "label": "Dr. Max Beispiel"},
+   "start_date": "2025-05-02", "end_date": null,
+   "fraction_membership": [{"fraction": {"label": "CDU (Berlin 2021 - 2026)"}, "valid_from": "2025-05-02", "valid_until": null}]},
+  {"id": 3, "type": "mandate", "politician": {"id": 13, "label": "Anna Wechsel"},
+   "start_date": null, "end_date": null,
+   "fraction_membership": [{"fraction": {"label": "BÜNDNIS 90/\u00adDIE GRÜNEN (Berlin 2021 - 2026)"}, "valid_from": "2021-10-04", "valid_until": "2024-03-01"},
+                           {"fraction": {"label": "fraktionslos (Berlin 2021 - 2026)"}, "valid_from": "2024-03-01", "valid_until": null}]}
+ ]}

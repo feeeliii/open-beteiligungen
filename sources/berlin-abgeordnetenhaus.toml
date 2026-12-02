@@ -1,0 +1,34 @@
+# Abgeordnetenhaus von Berlin: Mandate aus der abgeordnetenwatch-API (CC0)
+# Doku: https://www.abgeordnetenwatch.de/api   Perioden: python-Abfrage auf /api/v2/parliament-periods?parliament=2
+
+[koerperschaft]
+id = "berlin"
+ags = "11000000"
+name = "Land Berlin"
+typ = "Stadtstaat"
+
+[quelle]
+id = "berlin-abgeordnetenhaus-abgeordnetenwatch"
+titel = "Mandate im Abgeordnetenhaus von Berlin (abgeordnetenwatch.de)"
+herausgeber = "Parlamentwatch e.V. (abgeordnetenwatch.de)"
+url = "https://www.abgeordnetenwatch.de/api/v2/candidacies-mandates"
+stand = ""          # wird beim Abruf auf das Abrufdatum gesetzt
+lizenz = "CC0 1.0"
+format = "json"
+extractor = "abgeordnetenwatch"
+
+[mandat]
+funktion = "Abgeordnetenhaus"
+
+# Wahlperioden (legislature) bei abgeordnetenwatch; Laufzeit wie dort angegeben, Rückfallwert für von/bis
+[[periode]]
+id = 133
+label = "19. Wahlperiode 2021–2026"
+von = "2021-10-04"
+bis = "2026-10-28"
+
+[[periode]]
+id = 176
+label = "20. Wahlperiode 2026–2031"
+von = "2026-10-29"
+bis = "2031-10-30"

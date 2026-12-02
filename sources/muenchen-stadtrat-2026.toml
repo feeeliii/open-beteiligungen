@@ -1,0 +1,16 @@
+# Münchner Stadtrat, gewählt am 8. März 2026: Amtsblatt Sondernummer 4/2026 (Gewählte und Listennachfolger)
+
+[koerperschaft]
+id = "muenchen"
+ags = "09162000"
+name = "Landeshauptstadt München"
+typ = "Stadt"
+
+[quelle]
+id = "muenchen-stadtrat-2026"
+titel = "Amtsblatt der Landeshauptstadt München, Sondernummer 4/2026"
+herausgeber = "Landeshauptstadt München"
+url = "https://lhm.muenchen.swm.de/dam/jcr:8969e884-a598-4480-bfbc-a57503bf0a61/Amtsblatt_SN4_online.pdf"
+stand = "2026-05-20"
+lizenz = "amtliches Werk (§ 5 UrhG)"
+format = "pdf"
