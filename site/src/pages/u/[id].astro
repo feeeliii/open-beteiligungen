@@ -31,6 +31,9 @@ const kzZeilen = kennzahlFelder.filter(([f]) => u.kennzahlen.some((k: any) => k[
 <Basis titel={u.name}>
   <p class="leise klein"><a href={url()}>Karte</a>
     {u.koerperschaften.map((k: string) => <span> › <a href={url(`k/${k}/`)}>{kNamen[k] ?? k}</a></span>)}</p>
+  <div data-pagefind-body>
+  <span hidden data-pagefind-filter="Art">Unternehmen</span>
+  {u.koerperschaften.map((k: string) => <span hidden data-pagefind-filter="Ort">{kNamen[k] ?? k}</span>)}
   <h1>{u.name}</h1>
   <p class="leise">{[u.rechtsform, u.sitz].filter(Boolean).join(' · ')}{u.website && <span> · <a href={u.website}>Website</a></span>}</p>
 
@@ -108,6 +111,7 @@ const kzZeilen = kennzahlFelder.filter(([f]) => u.kennzahlen.some((k: any) => k[
     </>
   )}
 
+  </div>
   <h2>Quellen</h2>
   <ul class="klein">
     {u.quellen.map((q: string) => { const x = quelle(q); return <li>{x.link ? <a href={x.link}>{x.titel}</a> : x.titel}{x.lizenz && <span class="leise"> · {x.lizenz}</span>}</li>; })}

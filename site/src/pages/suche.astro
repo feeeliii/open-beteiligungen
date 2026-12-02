@@ -1,0 +1,11 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Suche from '../components/Suche.astro';
+import { url } from '../lib/helfer';
+---
+<Basis titel="Suche">
+  <p class="leise klein"><a href={url()}>Karte</a> › Suche</p>
+  <h1>Suche</h1>
+  <p class="leise">Personen und Unternehmen in allen erfassten Körperschaften. Filtern nach Art und Ort.</p>
+  <Suche />
+</Basis>

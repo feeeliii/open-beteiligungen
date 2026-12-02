@@ -1,0 +1,41 @@
+---
+import { url } from '../lib/helfer';
+// Volle Pagefind-Oberfläche (für die Suchseite). Der Index entsteht erst beim Build (npm run build).
+const basis = url();
+---
+<div id="suche"></div>
+
+<link rel="stylesheet" href={url('pagefind/pagefind-ui.css')} />
+<script is:inline src={url('pagefind/pagefind-ui.js')}></script>
+<script is:inline define:vars={{ basis }}>
+  window.addEventListener('DOMContentLoaded', () => {
+    const box = document.getElementById('suche');
+    if (typeof PagefindUI === 'undefined') {
+      box.innerHTML = '<p class="leise klein">Suche nicht verfügbar: Der Suchindex entsteht erst mit <code>npm run build</code> ' +
+        '(ansehen mit <code>npm run preview</code>).</p>';
+      return;
+    }
+    const ui = new PagefindUI({
+      element: '#suche',
+      baseUrl: basis,
+      showSubResults: false,
+      showImages: false,
+      autofocus: true,
+      translations: { placeholder: 'Person oder Unternehmen suchen …' },
+    });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+  });
+</script>
+
+<style>
+  #suche {
+    --pagefind-ui-primary: #0b5fff;
+    --pagefind-ui-text: #1d1d1f;
+    --pagefind-ui-border: #e3e3e8;
+    --pagefind-ui-tag: #f5f5f7;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+</style>

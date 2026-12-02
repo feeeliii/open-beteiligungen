@@ -1,6 +1,7 @@
 ---
 import Basis from '../layouts/Basis.astro';
 import Karte from '../components/Karte.astro';
+import Suchfeld from '../components/Suchfeld.astro';
 import { url, zahl } from '../lib/helfer';
 import koerperschaften from '../data/koerperschaften.json';
 
@@ -20,6 +21,7 @@ const summe = (f: string) => erfasst.reduce((s, k) => s + (k[f] ?? 0), 0);
       <p class="leise">Städte und Länder halten Hunderte Unternehmen: Stadtwerke, Wohnungsgesellschaften,
         Kliniken, Flughäfen. Wer in ihren Aufsichtsräten sitzt, steht in Beteiligungsberichten,
         verstreut über PDFs und Tabellen. Hier ist es zusammengeführt, mit Quelle für jede Angabe.</p>
+      <Suchfeld />
       <div class="kacheln">
         <div class="kachel"><b>{erfasst.length}</b>Körperschaften</div>
         <div class="kachel"><b>{zahl(summe('unternehmen'))}</b>Unternehmen</div>

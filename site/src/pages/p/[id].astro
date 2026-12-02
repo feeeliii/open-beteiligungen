@@ -4,6 +4,7 @@ import Beleg from '../../components/Beleg.astro';
 import { url, zeitraum } from '../../lib/helfer';
 import personen from '../../data/personen.json';
 import koerperschaften from '../../data/koerperschaften.json';
+import unternehmen from '../../data/unternehmen.json';
 
 export function getStaticPaths() {
   return (personen as any[]).map((p) => ({ params: { id: p.id }, props: { p } }));
@@ -11,10 +12,15 @@ export function getStaticPaths() {
 const { p } = Astro.props as { p: any };
 const kNamen = Object.fromEntries((koerperschaften as any[]).map((k) => [k.id, k.name]));
 const jahre = [...new Set(p.sitze.map((s: any) => s.jahr))].sort().reverse() as number[];
+const uOrte = Object.fromEntries((unternehmen as any[]).map((u) => [u.id, u.koerperschaften]));
+const orte = [...new Set(p.sitze.flatMap((s: any) => uOrte[s.unternehmen] ?? []))].map((k: any) => kNamen[k] ?? k);
 const unternehmenAktuell = new Set(p.sitze.filter((s: any) => s.jahr === jahre[0] && s.aktiv).map((s: any) => s.unternehmen));
 ---
 <Basis titel={p.name}>
   <p class="leise klein"><a href={url()}>Karte</a> › Person</p>
+  <div data-pagefind-body>
+  <span hidden data-pagefind-filter="Art">Person</span>
+  {orte.map((o) => <span hidden data-pagefind-filter="Ort">{o}</span>)}
   <h1>{p.titel ? `${p.titel} ` : ''}{p.name}</h1>
   <p class="leise">{unternehmenAktuell.size} Unternehmen im Berichtsjahr {jahre[0]}</p>
 
@@ -46,4 +52,5 @@ const unternehmenAktuell = new Set(p.sitze.filter((s: any) => s.jahr === jahre[0
       </tbody></table>
     </>
   ))}
+  </div>
 </Basis>

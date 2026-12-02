@@ -1,0 +1,15 @@
+---
+import { url } from '../lib/helfer';
+// Schlichtes Feld für die Startseite: führt zur Suchseite (/suche/?q=…)
+---
+<form class="suchfeld" action={url('suche/')} method="get" role="search">
+  <input type="search" name="q" placeholder="Person oder Unternehmen suchen …" aria-label="Suche" />
+  <button type="submit">Suchen</button>
+</form>
+
+<style>
+  .suchfeld { display: flex; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+  .suchfeld input { flex: 1; margin: 0; }
+  .suchfeld button { padding: 0 1.1rem; font: inherit; border: 0; border-radius: 8px;
+    background: var(--akzent); color: #fff; cursor: pointer; }
+</style>
